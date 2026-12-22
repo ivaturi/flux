@@ -1,6 +1,6 @@
 // Month 1, change: eight lessons, from a cooling cup to a differential equation solved on paper.
 // Each lesson: about (one line on home), idea (its word and meaning, for the notebook), keep (the sentence worth keeping), pages.
-// Every lesson has a page that asks why the rule must be so. `sums` is the arithmetic behind the pages, which the test checks.
+// Every lesson has a page that asks why the rule must be so. `sums` is the arithmetic behind the pages, which the test checks; the quizzes use it too.
 const Month1 = (() => {
   const K = typeof Kit !== "undefined" ? Kit : require("./kit.js"), C = typeof Chart !== "undefined" ? Chart : require("./chart.js");
   const { num, range } = K;
@@ -472,6 +472,6 @@ const Month1 = (() => {
   ] };
 
   const list = [cup, steps, now, hills, adding, back, like, line];
-  return { list, sums: { after, inSteps, smooth, fallen, average, tide, tideSlope, hill, hillSlope, boxed, speed, total, SLICE, grown } };
+  return { list, sketch, sums: { after, inSteps, smooth, fallen, average, tide, tideSlope, hill, hillSlope, boxed, speed, total, SLICE, grown } };
 })();
 if (typeof module !== "undefined") module.exports = Month1;

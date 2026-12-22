@@ -11,14 +11,14 @@ const Kit = (() => {
   }
 
   // A question with one answer that fits: { ask, right, text, others: [[answer, the question that leads back]], drawn }.
-  // A wrong tap is never a cross. drawn: the answers are little drawings.
+  // A wrong tap is never a cross; q.miss() hears of it, if there is one. drawn: the answers are little drawings.
   function pick(el, q, done) {
     const options = shuffle([[q.right, q.text], ...q.others]);
     el.innerHTML = `${q.ask ? `<h2>${q.ask}</h2>` : ""}<div class="choices ${q.drawn ? "drawn" : ""}">${options.map(([t]) => `<button ${t === q.right ? "data-right" : ""}>${t}</button>`).join("")}</div>${found}`;
     const picks = [...el.querySelectorAll("button")], say = el.querySelector(".found");
     picks.forEach((b, i) => b.onclick = () => {
       say.innerHTML = options[i][1];
-      if (options[i][0] !== q.right) { b.className = "out"; return; }
+      if (options[i][0] !== q.right) { b.className = "out"; if (q.miss) q.miss(); return; }
       picks.forEach(x => { x.disabled = true; x.className = x === b ? "right" : "out"; });
       done();
     });

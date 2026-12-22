@@ -2,6 +2,12 @@
 
 Tried, learned, next. Newest first.
 
+## 2026-12-22 · Three quizzes for everything
+
+- **Tried:** lessons only, with one paper step and one explanation in each.
+- **Learned:** Abhi wants Flux tested like the other apps: three difficulties after every lesson, every third lesson and every month, all answered right, no points.
+- **Next:** 0.3. Watch whether questions that come back teach or annoy, and which of the three steps feels flat.
+
 ## 2026-12-22 · First principles
 
 - **Tried:** lesson 1 let you find that the coffee loses a tenth of the gap.

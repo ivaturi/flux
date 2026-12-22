@@ -17,6 +17,8 @@ Run locally: `python3 -m http.server` and open it in a browser. Test after any c
 - `js/kit.js`: the kinds of page they're built from, such as a guess, an experiment, a paper step or an explanation.
 - `js/chart.js`: the charts.
 - `js/lessons.js`: the course.
+- `js/month1-quizzes.js`: the quizzes of month 1, in the kinds of question from `js/questions.js`, with the experiments in `js/quiz-labs.js`. The test works out their numbers a second way.
+- `js/quizzes.js`: which quizzes there are, and what opens when. `js/quiz.js` plays and lists them.
 - `js/app.js`: home, playing a lesson, the course, notebook, activity, settings, sync and versions.
 - `js/store.js`: progress and gist sync.
 

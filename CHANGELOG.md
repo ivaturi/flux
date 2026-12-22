@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.3.0 · Three quizzes for everything (2026-12-22)
+
+**What's new for you**
+
+- Every lesson has three quizzes now: look closely, try things out, then explain. The next one opens when you've answered every question right.
+- After lessons 3 and 6 there are three more on everything so far, and three at the end of month 1.
+- Some questions are for your pen, and some start with an experiment. There are no points: one you miss gets a question back, and returns at the end.
+- The front page offers the quiz for the lesson you've just finished. Quizzes never hold up the next lesson.
+- Quizzes show in your activity, and sync with your gist, even halfway through.
+
+**What we're testing**
+
+- Do the questions that come back teach something, or only annoy? And which of the three feels flat?
+
+**Known gaps**
+
+- When you explain something aloud, you judge yourself.
+- Months 2 and 3 are outlined, not written.
+
 ## 0.2.0 · Month 1 (2026-12-22)
 
 **What's new for you**

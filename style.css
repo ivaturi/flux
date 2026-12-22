@@ -105,6 +105,30 @@ p + .formula { margin-top: .8rem; }
 .quietly a { display: inline-block; padding: .7rem 0; }
 .quietly span { display: flex; gap: 1.8rem; }
 
+/* Quizzes: a line per set, with its three steps */
+.wide { max-width: 44rem; }
+.sets { margin: 1rem 0; }
+.sets li { display: grid; grid-template-columns: 1.6rem 1fr auto; align-items: center; min-height: 50px; line-height: 1.35; border-bottom: 1px solid var(--rule); }
+.sets .test, .sets .month { font-weight: 400; }
+.sets .shut, .sets .n { font-weight: 300; color: var(--soft); }
+.sets .n { font-size: .88rem; }
+.steps { display: flex; font-weight: 300; }
+.steps > * { padding: .8rem 0 .8rem 1.1rem; color: var(--faint); }
+.steps a { color: var(--accent); font-weight: 400; }
+.steps .done { font-weight: 300; }
+.steps .done::before { content: "✓ "; }
+.quiz h2 { font-size: 1.2rem; }
+.quiz .part { margin-top: 1.1rem; }
+.quiz .log td { height: 1.75rem; }
+.bottom a { min-height: 48px; line-height: 48px; font-size: 1.1rem; font-weight: 400; }
+.bottom a.back { font-weight: 300; }
+.quietly a { min-height: 0; line-height: inherit; font-size: inherit; font-weight: inherit; }
+@media (max-width: 460px) {
+  .sets li:not(.shut) { grid-template-columns: 1.6rem 1fr; padding-top: .7rem; }
+  .sets .steps { grid-column: 2; }
+  .steps > * { padding: .7rem 1.4rem .7rem 0; }
+}
+
 /* Activity */
 .calendar { width: 100%; max-width: 27rem; table-layout: fixed; }
 .calendar th, .calendar td { width: 14.28%; padding: 0; text-align: center; border: 0; }

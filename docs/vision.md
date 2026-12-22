@@ -27,6 +27,16 @@ Puzzle, guess, try it, ask why, work it on paper, name it, use it elsewhere, exp
 11. Our own words. Anything adapted from a book is credited and carries that book's licence.
 12. Static site; progress in this browser and a private gist.
 
+## How it tests
+
+Three quizzes for every lesson, three after every third lesson on everything so far, and three at the end of a month. *(Abhi, 2026-12-22)*
+
+1. **Look.** Notice what's going on.
+2. **Try.** Change something, in an experiment or on paper, and work out what follows.
+3. **Explain.** Say it in your own words, find the hole in somebody else's explanation, or use it somewhere new.
+
+A quiz opens once every question in the one before it has been answered right. No points. *(Abhi, 2026-12-22)* A question you miss gives a hint and comes back at the end. Every question brings the facts it needs, and uses only what has been taught. Lessons never wait for a quiz. Four questions for a lesson, five after every third, six for a month: fewer than in Agora, because some take a pen.
+
 **Look.** The family one: off-white paper, ink, light type. The accent is a quiet green.
 
 ## Course

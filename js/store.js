@@ -1,6 +1,7 @@
 // Progress: this browser always, plus a private GitHub gist when a token is set (as in Agora, Bora, Fika and Fairbairn).
-// Stored shape: { finished: { "1": "YYYY-MM-DD" }, days: { "YYYY-MM-DD": [1] }, place: { lesson, page, memory, at } }: the date each lesson
-// was first finished, the lessons worked on each day, and where you left off, with what the lesson remembers of your answers.
+// Stored shape: { finished: { "1": "YYYY-MM-DD" }, passed: { "lesson-1.1": "YYYY-MM-DD" }, days: { "YYYY-MM-DD": [1, "lesson-1.1"] },
+// place: { lesson, page, memory, at }, quiz: { id, left, again, at } }: the date each lesson was first finished and each quiz first answered all right
+// (quizzes.js explains the names), what you worked on each day, and where you left off in a lesson and in a quiz.
 const Store = (() => {
   const NS = "flux.";
   const KEY = NS + "progress.v1", TOKEN = NS + "gist.token", GIST = NS + "gist.id", SYNCED = NS + "synced";
@@ -8,19 +9,19 @@ const Store = (() => {
 
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
-  const normal = p => ({ finished: { ...(p && p.finished) }, days: { ...(p && p.days) }, place: { ...(p && p.place) } });
+  const normal = p => Object.fromEntries(["finished", "passed", "days", "place", "quiz"].map(k => [k, { ...(p && p[k]) }]));
   const load = () => normal(read(KEY, null));
   const today = () => new Date().toLocaleDateString("sv-SE");  // YYYY-MM-DD, local
 
-  // Both devices' lessons with their earliest date, every day either of them saw, and the latest place, so neither can wipe the other.
+  // Both devices' lessons and quizzes with their earliest date, every day either of them saw, and the latest places, so neither can wipe the other.
   function merge(a, b) {
     const all = normal(a), more = normal(b);
-    for (const [n, date] of Object.entries(more.finished)) if (!all.finished[n] || date < all.finished[n]) all.finished[n] = date;
-    for (const [day, lessons] of Object.entries(more.days)) all.days[day] = [...new Set([...(all.days[day] || []), ...lessons])].sort((x, y) => x - y);
-    if ((more.place.at || 0) > (all.place.at || 0)) all.place = more.place;
+    for (const k of ["finished", "passed"]) for (const [n, date] of Object.entries(more[k])) if (!all[k][n] || date < all[k][n]) all[k][n] = date;
+    for (const [day, work] of Object.entries(more.days)) all.days[day] = [...new Set([...(all.days[day] || []), ...work])].sort((x, y) => String(x).localeCompare(String(y), "en", { numeric: true }));
+    for (const k of ["place", "quiz"]) if ((more[k].at || 0) > (all[k].at || 0)) all[k] = more[k];
     return all;
   }
-  const text = p => JSON.stringify([p.finished, p.days].map(o => Object.entries(o).sort((x, y) => x[0] < y[0] ? -1 : 1)).concat(p.place.at || 0));
+  const text = p => JSON.stringify([p.finished, p.passed, p.days].map(o => Object.entries(o).sort((x, y) => x[0] < y[0] ? -1 : 1)).concat(p.place.at || 0, p.quiz.at || 0));
 
   // ---- Gist ----
   const token = () => localStorage.getItem(TOKEN);
@@ -65,24 +66,27 @@ const Store = (() => {
   let last = Promise.resolve(), soon;
   const sync = () => last = last.catch(() => {}).then(() => token() ? pullMergePush() : undefined);
 
+  // Turning a page or answering a question counts as working today. The gist hears of it once you've paused for a few seconds, or at once when something is done.
+  function save(news, now) {
+    write(KEY, merge(load(), news));
+    clearTimeout(soon);
+    if (now) sync().catch(() => {}); else soon = setTimeout(() => sync().catch(() => {}), 4000);
+  }
+
   return {
     merge, sync, today,
     hasToken: () => !!token(),
     lastSync: () => localStorage.getItem(SYNCED),
     finished: () => load().finished,
+    passed: () => load().passed,
     days: () => load().days,
     placeIn(n) { const p = load().place; return p.lesson === n ? { page: p.page, memory: p.memory || {} } : { page: 0, memory: {} }; },
-    // Turning a page counts as working today. The gist hears of it once you've stayed on a page for a few seconds.
-    leftAt(n, page, memory) {
-      write(KEY, merge(load(), { days: { [today()]: [n] }, place: { lesson: n, page, memory, at: Date.now() } }));
-      clearTimeout(soon);
-      soon = setTimeout(() => sync().catch(() => {}), 4000);
-    },
-    finish(n) {
-      write(KEY, merge(load(), { finished: { [n]: today() }, days: { [today()]: [n] }, place: { at: Date.now() } }));
-      clearTimeout(soon);
-      sync().catch(() => {});
-    },
+    leftAt: (n, page, memory) => save({ days: { [today()]: [n] }, place: { lesson: n, page, memory, at: Date.now() } }),
+    finish: n => save({ finished: { [n]: today() }, days: { [today()]: [n] }, place: { at: Date.now() } }, true),
+    // Where you are in a quiz of `size` questions, if you're in the middle of this one
+    quizPlace(id, size) { const p = load().quiz; return p.id === id && Array.isArray(p.left) && p.left.length && p.left.every(i => i < size) ? { left: p.left, again: p.again || [] } : null; },
+    quizLeftAt: (id, { left, again }) => save({ days: { [today()]: [id] }, quiz: { id, left, again, at: Date.now() } }),
+    pass: id => save({ passed: { [id]: today() }, days: { [today()]: [id] }, quiz: { at: Date.now() } }, true),
     async connect(value) {
       localStorage.setItem(TOKEN, value.trim());
       localStorage.removeItem(GIST);
