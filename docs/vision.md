@@ -10,13 +10,15 @@ Flux teaches one person how change works, on an iPad with pen and paper beside i
 
 ## How it teaches
 
-Puzzle, guess, try it, work it on paper, name it, explain it aloud.
+Puzzle, guess, try it, ask why, work it on paper, name it, use it elsewhere, explain it aloud.
+
+**From first principles** (Abhi, 2026-12-22). Finding a rule isn't enough. Every lesson also asks why the rule has to be so, and builds the answer from something the learner already accepts. No formula arrives without its reason.
 
 1. See it happen before it has a name, and before it has a symbol.
 2. A guess comes with the facts needed to make it.
 3. Every lesson has one thing to work out by hand, compared line by line afterwards.
 4. A wrong answer gets the question that finds the slip, never a cross.
-5. One new idea at a time, built from the last one.
+5. One new idea at a time, built from the last one. Each lesson opens with the sentence kept from the one before.
 6. Rusty algebra is expected. A step that needs an old rule shows it there and then.
 7. Analogies are tested: each lesson moves the idea to a new situation and asks if it still holds.
 8. Checked: every number follows from its experiment, and invented numbers are said to be invented.

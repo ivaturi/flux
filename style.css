@@ -5,6 +5,7 @@ body { background: var(--paper); color: var(--ink); font: 300 1.0625rem/1.6 "Int
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+sup { font-size: .7em; line-height: 0; }
 ol, ul { list-style: none; }
 #app { max-width: 72rem; padding: calc(1rem + env(safe-area-inset-top)) 1.5rem calc(1rem + env(safe-area-inset-bottom)); min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
 .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: .9rem; color: var(--soft); }
@@ -19,7 +20,7 @@ ol, ul { list-style: none; }
 .bottom .back { color: var(--soft); font-weight: 300; }
 
 /* The bench: the thing itself on one side, the thinking on the other. On a phone they stack. */
-.bench { flex: 1; display: grid; gap: 1.8rem; align-content: center; padding: 1.4rem 0; }
+.bench { flex: 1; display: grid; gap: 1.8rem; align-content: center; padding: 1rem 0; }
 h1 { font-size: 1.9rem; font-weight: 300; line-height: 1.25; text-wrap: balance; }
 h2 { font-size: 1.3rem; font-weight: 300; line-height: 1.4; text-wrap: balance; }
 p + p, h1 + p, h2 + p { margin-top: .8rem; }
@@ -30,6 +31,11 @@ p + p, h1 + p, h2 + p { margin-top: .8rem; }
 .choices button { min-height: 46px; line-height: 1.4; text-decoration: underline; text-decoration-color: var(--ghost); text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .choices .out { color: var(--soft); text-decoration-color: transparent; }
 .choices .right { color: var(--accent); font-weight: 400; text-decoration-color: var(--accent); }
+.choices.drawn { flex-direction: row; gap: .8rem; }
+.choices.drawn button { flex: 1; border: 1px solid var(--rule); }
+.choices.drawn .right { border-color: var(--accent); }
+.choices.drawn .out { opacity: .5; }
+.choices svg { display: block; width: 100%; fill: none; }
 .do { min-height: 48px; margin-top: 1.1rem; padding: 0 1.4rem; border: 1px solid var(--ghost); }
 .do:disabled { color: var(--soft); }
 .do:active { border-color: var(--accent); color: var(--accent); }
@@ -39,8 +45,12 @@ p + p, h1 + p, h2 + p { margin-top: .8rem; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th { padding: 0 .4rem .35rem 0; font-size: .88rem; font-weight: 300; line-height: 1.35; text-align: left; vertical-align: bottom; color: var(--soft); border-bottom: 1px solid var(--rule); }
 td { height: 2rem; padding-right: .4rem; }
-td:first-child.soft { white-space: nowrap; }
 .working td { height: 2.4rem; border-bottom: 1px solid var(--rule); }
+.log td, .log th { padding-right: .8rem; }
+h2 + table, h2 + div > table { margin-top: 1rem; }
+p + table { margin-top: .7rem; }
+h2 + label { margin-top: 1rem; }
+label + div > .log { margin-top: .4rem; }
 .hot { color: var(--accent); }
 .b { font-weight: 400; }
 
@@ -57,7 +67,10 @@ input[type=range] { grid-column: 1 / -1; width: 100%; height: 40px; accent-color
 
 .named { margin: .6rem 0; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 300; line-height: 1.1; color: var(--accent); }
 .formula { padding: 1rem 0; font-size: clamp(1.15rem, 2.6vw, 1.55rem); line-height: 1.4; border: solid var(--ink); border-width: 1px 0; }
-.meaning { margin-top: 1rem; display: grid; grid-template-columns: 5rem 1fr; row-gap: .55rem; }
+.named { overflow-wrap: break-word; text-wrap: balance; }
+.formula b { font-weight: 400; color: var(--accent); }
+p + .formula { margin-top: .8rem; }
+.meaning { margin-top: 1rem; display: grid; grid-template-columns: 5.6rem 1fr; row-gap: .55rem; }
 .meaning dt { color: var(--accent); font-weight: 400; }
 
 .brand { font-size: 1.9rem; font-weight: 300; color: var(--accent); }
@@ -76,9 +89,21 @@ input[type=range] { grid-column: 1 / -1; width: 100%; height: 40px; accent-color
 .columns .n { font-size: .88rem; line-height: 1.7; color: var(--soft); }
 .columns + p { margin-bottom: 1rem; }
 
+/* Heat both ways, as bars */
+.flows p { margin-top: .5rem; font-size: .95rem; color: var(--soft); }
+.flows div { display: flex; align-items: center; gap: .6rem; height: 1.7rem; }
+.flows i { height: 1rem; min-width: 1px; background: #2b6a5540; }
+.flows .strong { background: var(--accent); }
+.flows + label { margin-top: 1.2rem; }
+.square { max-width: 17rem; }
+
+.recap { margin-top: 1.2rem; }
+.entry { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
+
 /* Home's quiet links */
 .quietly { align-items: center; color: var(--soft); }
-.quietly a { padding: .7rem 0; }
+.quietly a { display: inline-block; padding: .7rem 0; }
+.quietly span { display: flex; gap: 1.8rem; }
 
 /* Activity */
 .calendar { width: 100%; max-width: 27rem; table-layout: fixed; }

@@ -2,6 +2,12 @@
 
 Tried, learned, next. Newest first.
 
+## 2026-12-22 · First principles
+
+- **Tried:** lesson 1 let you find that the coffee loses a tenth of the gap.
+- **Learned:** Abhi asked whether it teaches from first principles. It didn't: it showed the pattern and never asked why the gap decides.
+- **Next:** 0.2. Every lesson has a "why must it be so?" page. Watch whether a rule can be rebuilt a week later.
+
 ## 2026-12-22 · Lesson 1 on a phone
 
 - **Tried:** the iPad layout stacked into one column.

@@ -13,9 +13,11 @@ Run locally: `python3 -m http.server` and open it in a browser. Test after any c
 
 ## How it's put together
 
-- `js/lessons.js`: the course and its lessons, page by page. The test checks that every number in a lesson follows from its rule.
-- `js/chart.js`: the chart the lessons share.
-- `js/app.js`: home, playing a lesson, the course, activity, settings, sync and versions.
+- `js/month1.js`: the lessons of month 1, page by page. The test checks their numbers, and that no name is used before it's given.
+- `js/kit.js`: the kinds of page they're built from, such as a guess, an experiment, a paper step or an explanation.
+- `js/chart.js`: the charts.
+- `js/lessons.js`: the course.
+- `js/app.js`: home, playing a lesson, the course, notebook, activity, settings, sync and versions.
 - `js/store.js`: progress and gist sync.
 
 A push to `main` runs the test and deploys.
