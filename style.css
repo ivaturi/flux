@@ -206,10 +206,6 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 
 #mode svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 [data-mode=dark] #mode circle { fill: currentColor; }
 /* Settings: each theme's name is in its own typeface, with no samples. */
-.themes small { display: block; margin-top: .1rem; font-size: .9rem; line-height: 1.4; color: var(--soft); }
-.themes b { font-weight: inherit; }
-.themes [data-theme-pick=autumn] b, .themes [data-theme-pick=ocean] b { font-family: var(--serif); }
-.themes [aria-checked=true] b { font-weight: 600; }
 /* Autumn and ocean: the serif for names, headlines and questions. Formulas, tables and charts keep the plain typeface, where the signs are clearest. */
 html:not([data-theme=simple]) {
   & h1, & .title { font-family: var(--serif); font-weight: 800; letter-spacing: -.025em; }

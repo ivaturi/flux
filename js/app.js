@@ -1,7 +1,7 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.4.0";
+  const VERSION = "0.5.0";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
   const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M19.2 12.0L21.6 12.0M17.1 17.1L18.8 18.8M12.0 19.2L12.0 21.6M6.9 17.1L5.2 18.8M4.8 12.0L2.4 12.0M6.9 6.9L5.2 5.2M12.0 4.8L12.0 2.4M17.1 6.9L18.8 5.2"/></svg>`;
@@ -95,39 +95,34 @@
     return `That didn't work (${e.message}).`;
   }
 
+  // Settings, laid out as in every app: theme, sync and launchpad; what only Flux has; version and sources. The look is /settings.css, on the launchpad's site.
+  const row = (to, text, note = "") => `<a class="s-row" href="${to}"><span>${text}</span><span class="s-note">${note} &nbsp;→</span></a>`;
   // Theme: the launchpad's, or one of Flux's own (js/theme.js). Hidden where the themes can't be loaded.
+  const THEME_NOTES = { autumn: "maple in light, bonfire in dark", ocean: "shore in light, deep in dark", simple: "the first look, in light or dark" };
   function themeRows() {
     if (!FluxTheme.available) return "";
-    const row = (id, name, note) => {
-      const on = (id || null) === FluxTheme.own();
-      return `<li><button role="radio" aria-checked="${on}" data-theme-pick="${id}"><span><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span>${on ? `<span class="right-note">in use</span>` : ""}</button></li>`;
-    };
-    return `<p class="section">theme</p>
-      <ul class="rows themes" role="radiogroup" aria-label="theme">${row("", "same as launchpad", "follows the theme you pick there")}${FluxTheme.THEMES.map(x => row(x, x)).join("")}</ul>`;
+    const choice = (id, name, note) => `<button class="s-row s-${id}" role="radio" aria-checked="${(id || null) === FluxTheme.own()}" data-theme-pick="${id}"><span><b>${name}</b> <em>in use</em><small>${note}</small></span>${id ? `<i aria-hidden="true"></i>` : ""}</button>`;
+    return `<p class="s-label">theme</p>
+      <div role="radiogroup" aria-label="theme">${choice("", "same as launchpad", "follows the theme you pick there")}${FluxTheme.THEMES.map(x => choice(x, x, THEME_NOTES[x])).join("")}</div>`;
   }
-
-  // Settings, sync and versions are laid out as in Agora, Bora and Fika: a small label, then rows that open.
   function settings() {
-    const row = (to, text, note) => `<ul class="rows"><li><a href="${to}"><span>${text}</span><span class="right-note">${note} &nbsp;→</span></a></li></ul>`;
-    const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
-    app.innerHTML = `<div class="page"><header class="top"><span>settings</span>${close("#home")}</header>
+    app.innerHTML = `<div class="settings"><header class="top"><span>settings</span>${close("#home")}</header>
       ${themeRows()}
-      <p class="section">sync</p>
-      ${row("#sync", "private gist on github", Store.hasToken() ? "on" : "off")}
-      <p class="section">version</p>
-      ${row("#versions", `flux ${VERSION}`, "release notes")}
-      <p class="section">more apps</p>
-      ${row("/", "launchpad", "open")}
-      <p class="section">sources</p>
-      <p class="small-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson. Neither is connected with Flux.</p>
-      <p class="small-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
-      <p class="small-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typefaces are ${link("fonts/Inter-OFL.txt", "Inter")} and, in autumn and ocean, Fraunces (SIL Open Font License).</p>
-      <p class="small-print">Nothing you do here is counted, or sent anywhere except to your own gist.</p></div>`;
+      <div class="s-group">${row("#sync", "github sync", Store.hasToken() ? "connected" : "not connected")}${row("/", "launchpad", "your other apps")}</div>
+      <div class="s-group">${row("#versions", `flux ${VERSION}`, "release notes")}${row("#sources", "sources")}</div></div>`;
     all("[data-theme-pick]").forEach(b => b.onclick = () => {
       FluxTheme.pick(b.dataset.themePick || null);
       settings();
       $(`[data-theme-pick="${b.dataset.themePick}"]`).focus({ preventScroll: true });
     });
+  }
+  function sources() {
+    const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+    app.innerHTML = `<div class="settings"><header class="top"><span>sources</span>${close("#settings")}</header>
+      <p class="s-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson. Neither is connected with Flux.</p>
+      <p class="s-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
+      <p class="s-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typefaces are ${link("fonts/Inter-OFL.txt", "Inter")} and, in autumn and ocean, Fraunces (SIL Open Font License).</p>
+      <p class="s-print">Nothing you do here is counted, or sent anywhere except to your own gist.</p></div>`;
   }
 
   function syncScreen(message = "") {
@@ -199,7 +194,7 @@
     const quiz = Quizzes.get(name.replace(/^quiz-/, ""));
     if (quiz && Quiz.isOpen(quiz)) return Quiz.open(app, quiz);
     if (quiz) return location.replace("#quizzes");
-    ({ course, notebook, quizzes: () => Quiz.menu(app), activity: () => activity(), settings, sync: () => syncScreen(), versions }[name] || home)();
+    ({ course, notebook, quizzes: () => Quiz.menu(app), activity: () => activity(), settings, sync: () => syncScreen(), versions, sources }[name] || home)();
   }
   addEventListener("hashchange", route);
   route();
