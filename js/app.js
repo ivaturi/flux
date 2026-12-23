@@ -1,7 +1,7 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.3.1";
+  const VERSION = "0.3.2";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
   const $ = q => app.querySelector(q), all = q => [...app.querySelectorAll(q)];
@@ -101,6 +101,8 @@
       ${row("#sync", "private gist on github", Store.hasToken() ? "on" : "off")}
       <p class="section">version</p>
       ${row("#versions", `flux ${VERSION}`, "release notes")}
+      <p class="section">more apps</p>
+      ${row("/", "launchpad", "open")}
       <p class="section">sources</p>
       <p class="small-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson. Neither is connected with Flux.</p>
       <p class="small-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
