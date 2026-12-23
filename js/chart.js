@@ -1,10 +1,11 @@
 // The charts. graph() draws any curve on any axes; coffee() fills in the axes for temperature against time.
 // get() returns what to draw, so a slider only has to call Chart.redraw().
 //   x, y: [from, to]; xt, yt: [[value, text]] along the axes; name: what the vertical axis measures; hi: height as a share of the width
-//   lines: { f or pts, look: main (default), thin, dash }; areas: { f, from, to, look }; bars: [from, to, height]; drops: [x, from, to]
+//   lines: { f or pts, look: main (default, green), thin (in ink), dash }; areas: { f, from, to, look }; bars: [from, to, height]; drops: [x, from, to]
+// The colors are the theme's, so text says "the green line" and "the thin line": ink is black in light and nearly white in dark.
 //   dots: [x, y]; ring: [x, y], a guess; tags: [x, y, text] in green; notes: [x, y, text] in grey
 const Chart = (() => {
-  const LOOK = { main: `stroke="#2b6a55" stroke-width="2.4"`, thin: `stroke="#1b1b1b" stroke-width="1.3"`, dash: `stroke="#8b8983" stroke-width="1.3" stroke-dasharray="2 6"` };
+  const LOOK = { main: `stroke="var(--accent)" stroke-width="2.4"`, thin: `stroke="var(--ink)" stroke-width="1.3"`, dash: `stroke="var(--faint)" stroke-width="1.3" stroke-dasharray="2 6"` };
   let charts = [], clips = 0;
 
   function graph(el, get) {
@@ -17,20 +18,20 @@ const Chart = (() => {
       const sample = (f, from = x0, to = x1) => Array.from({ length: 121 }, (_, i) => { const v = from + (to - from) * i / 120; return [v, f(v)]; });
       const path = pts => "M" + pts.map(([a, b]) => at(a, b)).join("L");
       const inside = [
-        ...(o.areas || []).map(a => `<path d="${path(sample(a.f, a.from, a.to))}L${at(a.to, 0)}L${at(a.from, 0)}Z" fill="#2b6a55" opacity="${a.look === "strong" ? .75 : .16}"/>`),
-        ...(o.bars || []).map(([a, b, v]) => `<path d="M${at(a, 0)}L${at(a, v)}L${at(b, v)}L${at(b, 0)}Z" fill="#2b6a55" fill-opacity=".16" stroke="#2b6a55" stroke-width="${b - a > (x1 - x0) / 40 ? 1 : 0}"/>`),
-        ...(o.drops || []).map(([v, from, to]) => `<path d="M${at(v, from)}L${at(v, to)}" stroke="#2b6a55" stroke-width="7" stroke-linecap="butt" opacity=".28"/>`),
+        ...(o.areas || []).map(a => `<path d="${path(sample(a.f, a.from, a.to))}L${at(a.to, 0)}L${at(a.from, 0)}Z" fill="var(--accent)" opacity="${a.look === "strong" ? .75 : "var(--wash)"}"/>`),
+        ...(o.bars || []).map(([a, b, v]) => `<path d="M${at(a, 0)}L${at(a, v)}L${at(b, v)}L${at(b, 0)}Z" fill="var(--accent)" fill-opacity="var(--wash)" stroke="var(--accent)" stroke-width="${b - a > (x1 - x0) / 40 ? 1 : 0}"/>`),
+        ...(o.drops || []).map(([v, from, to]) => `<path d="M${at(v, from)}L${at(v, to)}" stroke="var(--accent)" stroke-width="7" stroke-linecap="butt" opacity=".28"/>`),
         ...(o.lines || []).map(l => `<path d="${path(l.pts || sample(l.f))}" ${LOOK[l.look || "main"]}/>`)
       ];
       el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="height:${h}px" role="img" aria-label="${o.label}">
         <clipPath id="${clip}"><path d="M${L} ${T - 4}H${w - R + 2}V${h - B}H${L}Z"/></clipPath>
-        <path d="M${L} ${T}V${h - B}H${w - R}" stroke="#c8c6c0"/>
+        <path d="M${L} ${T}V${h - B}H${w - R}" stroke="var(--ghost)"/>
         ${o.name ? `<text x="${L}" y="14">${o.name}</text>` : ""}
         ${(o.yt || []).map(([v, t]) => `<text x="${L - 9}" y="${y(v) + 5}" text-anchor="end">${t ?? v}</text>`).join("")}
         ${(o.xt || []).map(([v, t]) => `<text x="${x(v)}" y="${h - 8}" text-anchor="middle">${t ?? v}</text>`).join("")}
         <g clip-path="url(#${clip})">${inside.join("")}</g>
-        ${(o.dots || []).map(([a, b]) => `<circle cx="${x(a)}" cy="${y(b)}" r="4.5" fill="#2b6a55"/>`).join("")}
-        ${o.ring ? `<circle cx="${x(o.ring[0])}" cy="${y(o.ring[1])}" r="7" fill="#f6f5f1" stroke="#1b1b1b" stroke-width="1.5"/>` : ""}
+        ${(o.dots || []).map(([a, b]) => `<circle cx="${x(a)}" cy="${y(b)}" r="4.5" fill="var(--accent)"/>`).join("")}
+        ${o.ring ? `<circle cx="${x(o.ring[0])}" cy="${y(o.ring[1])}" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>` : ""}
         ${(o.notes || []).map(([a, b, t, down]) => `<text x="${x(a) + 8}" y="${y(b) + (down ? 19 : -8)}">${t}</text>`).join("")}
         ${(o.tags || []).map(([a, b, t]) => `<text class="big" x="${x(a) + 9}" y="${y(b) - (a >= x1 ? -6 : 9)}">${t}</text>`).join("")}</svg>`;
     };

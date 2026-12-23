@@ -17,7 +17,7 @@ const Month1Quizzes = (() => {
       pick("Three cups stand in the same 20° kitchen: one at 85°, one at 50°, one at 20°.", "Which one stays as warm as it is?", "the one at 20°", "No gap, no loss. It still gives off heat, and gets exactly as much back.",
         ["the one at 50°", "It's 30° above the room. Does it give off more than it gets back?"], ["none, they all cool down", "Which way would a cup go that is exactly as warm as the room?"]),
       see(() => C.coffee({ label: "Two cooling curves from 90 degrees, one dropping quickly and one slowly", minutes: 120, under: true, lines: [{ f: t => 20 + 70 * Math.exp(-.03 * t) }, { f: t => 20 + 70 * Math.exp(-.006 * t), look: "thin" }], tags: [[0, 90]] }),
-        "Green is an open mug, black is a flask. Both hold the same coffee, in the same room.", "What is different about the flask?", "the share of the gap it loses", "Same start, same place to end up, same kind of rule. Only the share is smaller, so it takes longer to get there.",
+        "The green line is an open mug, the thin one is a flask. Both hold the same coffee, in the same room.", "What is different about the flask?", "the share of the gap it loses", "Same start, same place to end up, same kind of rule. Only the share is smaller, so it takes longer to get there.",
         ["the temperature it's heading for", "Leave the flask for a week. How warm is it then?"], ["where it starts", "Look at the left edge of the chart. Where do the two lines begin?"])
     ], [
       explore("starts", "Four cups in a 20° room. Each loses a tenth of its gap every five minutes. How much of the gap is left after half an hour?", "One cup starts with twice the gap of another. How do they compare half an hour later?", "its gap is still twice as big", "Every five minutes both lose the same share, so double stays double.",
@@ -43,7 +43,7 @@ const Month1Quizzes = (() => {
     [[
       see(() => C.coffee({ label: "Two ways of stepping through the same hour, one line lower than the other", minutes: 60, under: true, lines: [{ pts: [0, 1, 2, 3].map(i => [i * 20, S.inSteps(20, i * 20)]) }, { pts: Array.from({ length: 31 }, (_, i) => [i * 2, S.inSteps(2, i * 2)]), look: "thin" }], tags: [[0, 90]] }),
         "The same cup and the same rule, worked out twice.", "Which line was made with the longer steps?", "the green one, which ends lower", "A long step keeps taking off what was right at its first moment, while the gap is already shrinking. So it takes off too much.",
-        ["the black one, which ends higher", "Look for the corners. Which line runs straight for longest?"], ["you can't tell", "One line has corners you can see. What is happening between two corners?"]),
+        ["the thin one, which ends higher", "Look for the corners. Which line runs straight for longest?"], ["you can't tell", "One line has corners you can see. What is happening between two corners?"]),
       pick("You work something out in steps, and halve the steps each time. The answers are 3.5, 3.75, 3.875 and 3.9375.", "What are they closing in on?", "4", "What's missing halves each time: a half, a quarter, an eighth, a sixteenth.",
         ["a little past 4, in the end", "What is missing to 4 each time? If you halve that again and again, do you ever pass 4?"], ["3.9375", "Halve the steps once more. Would the answer stand still?"]),
       pick("Three lists that go on for ever, each by its own simple pattern.", "Which one closes in on a single number?", "1, ½, ⅓, ¼, ⅕, …", "It's heading for 0. It never gets there, and it doesn't have to.",
@@ -163,8 +163,8 @@ const Month1Quizzes = (() => {
       pick("Somebody says: “Boxes always leave out a little bit under the line. So adding up can only ever give a number that's nearly right.”", "Where is the hole?", "the bits left out shrink to nothing, so you see the exact number", "No single sum is exact. The number they're all heading for is.",
         ["there is none", "90, 95, 99, 99.9, … Which number are they heading for?"], ["you should use boxes that are too tall instead", "Then every sum is a little too big. Does that make any of them exact?"]),
       see(() => ({ label: "Two runners: one slows from 6 to 2 metres a second, the other speeds up from 2 to 6", name: "metres a second", x: [0, 10], y: [0, 8], xt: [[0], [5, "5 s"], [10, "10 s"]], yt: [[0], [2], [4], [6]], lines: [{ f: t => 6 - .4 * t }, { f: t => 2 + .4 * t, look: "thin" }] }),
-        "Two runners start together. Green begins fast and tires, black begins slowly and speeds up.", "Who is ahead after ten seconds?", "nobody, they're side by side", "The space under both lines is 40. Green was ahead all the way, and at the last moment black draws level.",
-        ["green, who was ahead from the start", "Green got further at first, true. What happens in the second half? Compare the space under each line."], ["black, who is faster at the end", "Black is faster now. But how much ground was there to make up?"]),
+        "Two runners start together. The green line begins fast and tires, the thin one begins slowly and speeds up.", "Who is ahead after ten seconds?", "nobody, they're side by side", "The space under both lines is 40. Green was ahead all the way, and at the last moment the thin line draws level.",
+        ["the green line, who was ahead from the start", "Green got further at first, true. What happens in the second half? Compare the space under each line."], ["the thin line, who is faster at the end", "It is faster now. But how much ground was there to make up?"]),
       explain("A map shows a lake with a ragged shore. All you have is paper with small squares, and paper with tiny ones.", "How do you find the lake's area, and what does it have to do with today?", "Count the squares that lie wholly in the lake. Along the shore you miss a bit. With the tiny squares you miss less. The number these counts close in on is the area. Thin boxes under a line do just the same.",
         "Which squares are easy to count? What could you do about the ones on the shore?")
     ]],
@@ -204,7 +204,7 @@ const Month1Quizzes = (() => {
     [[
       see(() => ({ label: "Two lines that both begin at 1: a straight one, and one that bends upwards", x: [0, 2], y: [0, 8], xt: [[0], [1, "1 h"], [2, "2 h"]], yt: [[1], [4], [8]], lines: [{ f: Math.exp }, { f: t => 1 + 1.72 * t, look: "thin" }], dots: [[0, 1]] }),
         "Two things that grow. After an hour they're level.", "Which one grows by a share of itself?", "the green one, which bends upwards", "The more there is, the more it gains, so it gets steeper as it gets higher.",
-        ["the black one, which is straight", "It gains the same in every minute. Does it care how much is already there?"], ["both of them", "Look at how steep each one is, at the start and at the end. Which one changes?"]),
+        ["the thin one, which is straight", "It gains the same in every minute. Does it care how much is already there?"], ["both of them", "Look at how steep each one is, at the start and at the end. Which one changes?"]),
       pick("Savings, looked at once a year: 100, 110, 121, 133.1.", "What happens each year?", "a tenth of what's there is added", "10, then 11, then 12.1. The gains grow because the savings do.",
         ["10 is added", "That fits the first year. And the second?"], ["there's no pattern in it", "Divide each gain by what was there before it. What do you get?"]),
       pick("The curve e<sup>t</sup> has just reached a height of 5.", "How steep is it there?", "5", "As steep as it is high, everywhere. That's what makes it special.",
@@ -344,7 +344,7 @@ const Month1Quizzes = (() => {
     [[
       see(() => C.coffee({ label: "Two ways down from 90 to 41 degrees in an hour, one bending and one straight", minutes: 60, under: true, lines: [{ f: t => S.smooth(t) }, { pts: [[0, 90], [60, S.smooth(60)]], look: "thin" }], dots: [[0, 90], [60, S.smooth(60)]], tags: [[0, 90]] }),
         "Two ways to get from 90° to 41° in an hour.", "Which one can be a cup of coffee?", "the green one, which bends", "Its slope shrinks as the gap shrinks. The straight one loses as much at 45° as at 90°.",
-        ["the black one, which is straight", "How much does it lose in the first ten minutes, and in the last ten? What did the gap do?"], ["both, they begin and end the same", "The rule must hold at every moment in between. Does it for both?"]),
+        ["the thin one, which is straight", "How much does it lose in the first ten minutes, and in the last ten? What did the gap do?"], ["both, they begin and end the same", "The rule must hold at every moment in between. Does it for both?"]),
       pick("A cup follows T′ = −0.05 (T − 30), and it's at 30° right now.", "What happens next?", "nothing, it stays at 30°", "The gap is zero, so the change is zero.",
         ["it cools, there's a minus sign", "Put 30 in for T. What does the bracket become?"], ["it cools by 0.05° a minute", "0.05 times what?"]),
       pick("Three rules. Each one starts at y = 1.", "Which one draws a straight line?", "y′ = 3", "The slope is the same whatever y is. In the other two the slope looks at y, so it changes along with it.",

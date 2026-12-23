@@ -1,9 +1,10 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.3.2";
+  const VERSION = "0.4.0";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
+  const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M19.2 12.0L21.6 12.0M17.1 17.1L18.8 18.8M12.0 19.2L12.0 21.6M6.9 17.1L5.2 18.8M4.8 12.0L2.4 12.0M6.9 6.9L5.2 5.2M12.0 4.8L12.0 2.4M17.1 6.9L18.8 5.2"/></svg>`;
   const $ = q => app.querySelector(q), all = q => [...app.querySelectorAll(q)];
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const close = to => `<a href="${to}">close</a>`;
@@ -13,13 +14,15 @@
 
   function home() {
     const f = Store.finished(), next = Lessons.list.findIndex((_, i) => !f[i + 1]) + 1, started = next && Store.placeIn(next).page > 0, quiz = Quiz.suggest();
-    app.innerHTML = `<div class="bench"><div><p class="brand">flux <small>flow</small></p><p class="soft" style="margin:0">learn how change works</p>
+    app.innerHTML = `<header class="top"><button id="mode" role="switch" aria-checked="${FluxTheme.dark()}" aria-label="dark mode">${SUN}</button></header>
+      <div class="bench"><div><p class="brand">flux <small>flow</small></p><p class="soft" style="margin:0">learn how change works</p>
         ${next ? `<a class="start" href="#lesson-${next}"><small>month ${monthOf(next)} · ${Lessons.months[monthOf(next) - 1][0].toLowerCase()}</small><b>lesson ${next}</b><span class="soft">${started ? "carry on where you left off" : Lessons.list[next - 1].about}</span></a>`
           : `<a class="start" href="#notebook"><small>month ${monthOf(written)} · ${Lessons.months[monthOf(written) - 1][0].toLowerCase()}</small><b>done</b><span class="soft">Now a week with nothing planned. Your notebook has what you found, and month ${monthOf(written) + 1} is being written.</span></a>`}
         ${quiz ? `<p><a class="link" href="#quiz-${quiz.id}">quiz on ${quiz.set.name}: ${Quizzes.STEPS[quiz.step - 1]}</a></p>` : ""}<p style="margin:0"><a class="link" href="#course">all 24 lessons</a></p></div>
       <ol class="months">${Lessons.months.map(([name, , end], i) => `<li><small>month ${i + 1}</small><br><b>${name}</b><p>${end}</p></li>`).join("")}
         <li class="goal"><small>the goal, after three months</small><h2>Hang a weight on a string. Work out on paper how long one swing takes. Then time it, and be right.</h2></li></ol></div>
       <nav class="bottom quietly"><span><a href="#notebook">notebook</a><a href="#quizzes">quizzes</a><a href="#activity">activity</a></span><a href="#settings">settings</a></nav>`;
+    $("#mode").onclick = FluxTheme.toggle;
   }
 
   // One page of a lesson. Your place is kept, so you can stop on any page.
@@ -92,11 +95,23 @@
     return `That didn't work (${e.message}).`;
   }
 
+  // Theme: the launchpad's, or one of Flux's own (js/theme.js). Hidden where the themes can't be loaded.
+  function themeRows() {
+    if (!FluxTheme.available) return "";
+    const row = (id, name, note) => {
+      const on = (id || null) === FluxTheme.own();
+      return `<li><button role="radio" aria-checked="${on}" data-theme-pick="${id}"><span><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span>${on ? `<span class="right-note">in use</span>` : ""}</button></li>`;
+    };
+    return `<p class="section">theme</p>
+      <ul class="rows themes" role="radiogroup" aria-label="theme">${row("", "same as launchpad", "follows the theme you pick there")}${FluxTheme.THEMES.map(x => row(x, x)).join("")}</ul>`;
+  }
+
   // Settings, sync and versions are laid out as in Agora, Bora and Fika: a small label, then rows that open.
   function settings() {
     const row = (to, text, note) => `<ul class="rows"><li><a href="${to}"><span>${text}</span><span class="right-note">${note} &nbsp;→</span></a></li></ul>`;
     const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
     app.innerHTML = `<div class="page"><header class="top"><span>settings</span>${close("#home")}</header>
+      ${themeRows()}
       <p class="section">sync</p>
       ${row("#sync", "private gist on github", Store.hasToken() ? "on" : "off")}
       <p class="section">version</p>
@@ -106,8 +121,13 @@
       <p class="section">sources</p>
       <p class="small-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson. Neither is connected with Flux.</p>
       <p class="small-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
-      <p class="small-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typeface is ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>
+      <p class="small-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typefaces are ${link("fonts/Inter-OFL.txt", "Inter")} and, in autumn and ocean, Fraunces (SIL Open Font License).</p>
       <p class="small-print">Nothing you do here is counted, or sent anywhere except to your own gist.</p></div>`;
+    all("[data-theme-pick]").forEach(b => b.onclick = () => {
+      FluxTheme.pick(b.dataset.themePick || null);
+      settings();
+      $(`[data-theme-pick="${b.dataset.themePick}"]`).focus({ preventScroll: true });
+    });
   }
 
   function syncScreen(message = "") {

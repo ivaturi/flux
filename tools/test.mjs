@@ -159,7 +159,7 @@ assert.deepEqual(merge({ finished: {}, days: {} }, pad), pad);  // progress save
 
 // One version everywhere, so a device never mixes old files with new
 const file = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
-const version = file("js/app.js").match(/VERSION = "(.+?)"/)[1], asks = [...file("index.html").matchAll(/(?:\.js|\.css)(?:\?v=([\d.]+))?"/g)].map(m => m[1]);
+const version = file("js/app.js").match(/VERSION = "(.+?)"/)[1], asks = [...file("index.html").matchAll(/"[^"\/][^"]*(?:\.js|\.css)(?:\?v=([\d.]+))?"/g)].map(m => m[1]);
 assert.ok(asks.length > 5 && asks.every(v => v === version), "index.html asks for this version's files");
 assert.equal(file("CHANGELOG.md").match(/^## (\S+)/m)[1], version, "the release notes start with this version");
 console.log(`${list.length} lessons, ${list.reduce((n, l) => n + l.pages.length, 0)} pages, ${Quizzes.list.length * 3} quizzes, ${asked.size} questions, all good`);

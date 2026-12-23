@@ -37,7 +37,7 @@ Three quizzes for every lesson, three after every third lesson on everything so 
 
 A quiz opens once every question in the one before it has been answered right. No points. *(Abhi, 2026-12-22)* A question you miss gives a hint and comes back at the end. Every question brings the facts it needs, and uses only what has been taught. Lessons never wait for a quiz. Four questions for a lesson, five after every third, six for a month: fewer than in Agora, because some take a pen.
 
-**Look.** The family one: off-white paper, ink, light type. The accent is a quiet green.
+**Look.** The family one: off-white paper, ink, light type. The accent is a quiet green, in every theme.
 
 ## Course
 

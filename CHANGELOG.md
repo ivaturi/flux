@@ -2,6 +2,26 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.4.0 · Themes, light and dark (2026-12-23)
+
+**What's new for you**
+
+- Flux wears the launchpad's themes: autumn, ocean and simple, each in light and dark. Simple in light is Flux as it was.
+- Flux stays green in all of them, with a green to suit each theme. The charts change along.
+- Flux follows the launchpad, so a theme you pick there shows up here. To give Flux its own, choose one in settings under "theme".
+- A sun at the top right of the home screen switches Flux between light and dark. It is filled in dark.
+- Lessons and quizzes that spoke of "the black line" now say "the thin line", because in dark it isn't black.
+
+**What we're testing**
+
+- Do you let Flux follow the launchpad, or give it a theme of its own?
+
+**Known gaps**
+
+- If you open Flux from its own Home Screen icon, it can't see the launchpad's choice. Choose the theme in Flux's settings there.
+- The choice is kept on each device, not in the gist.
+- Checked in a simulated phone and iPad only.
+
 ## 0.3.2 · Back to the launchpad (2026-12-23)
 
 **What's new for you**

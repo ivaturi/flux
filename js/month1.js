@@ -124,7 +124,7 @@ const Month1 = (() => {
         others: [["it keeps climbing for ever", "Look at the last few jumps: 1.4, then 1, then 0.3. Are they growing?"], ["it changes at random", "Every finer step moved it the same way. By more each time, or by less?"]] } }),
 
     K.ask({ draw: () => C.coffee({ label: "One step of 30 minutes, drawn as a straight line, falls below the smooth curve", minutes: 60, under: true, lines: [{ f: t => smooth(t), look: "thin" }, { pts: [[0, 90], [30, inSteps(30, 30)]] }], dots: [[0, 90], [30, inSteps(30, 30)]], tags: [[30, inSteps(30, 30)]] }),
-      left: `<p class="soft">Green: one step of 30 minutes. Black: what the coffee does.</p>`,
+      left: `<p class="soft">Green: one step of 30 minutes. The thin line: what the coffee does.</p>`,
       right: `<h2>Why does a big step go too low?</h2><p class="soft">At 90° the gap is 70, and 2% of that is 1.4° a minute. One step of 30 minutes takes 1.4° off, thirty times.</p>`,
       q: { ask: "What did the step forget?", right: "the gap was shrinking all along", text: "After ten minutes the coffee no longer loses 1.4° a minute, but the step still does. A step believes that nothing changes while it lasts. The shorter it is, the closer that comes to being true.",
         others: [["the room gets colder", "The room stays at 20° throughout. What does change while the coffee cools?"], ["the rule stopped working", "2% of the gap is true at every moment. Which gap did the step use, though?"]] } }),
@@ -154,8 +154,8 @@ const Month1 = (() => {
   const EDGE = [1, .5, .2, .1, .01];
   const square = h => {
     const s = 150, d = Math.max(h * 75, 1.5), m = 10;
-    return `<svg viewBox="0 0 280 245" role="img" aria-label="A square with a strip along two sides and a small corner between them"><path d="M${m} ${235 - s}h${s}v${s}h${-s}z" stroke="#1b1b1b" stroke-width="1.3"/>
-      <path d="M${m} ${235 - s}v${-d}h${s}v${d}zM${m + s} ${235 - s}h${d}v${s}h${-d}z" fill="#2b6a55" fill-opacity=".25"/><path d="M${m + s} ${235 - s}v${-d}h${d}v${d}z" fill="#2b6a55"/>
+    return `<svg viewBox="0 0 280 245" role="img" aria-label="A square with a strip along two sides and a small corner between them"><path d="M${m} ${235 - s}h${s}v${s}h${-s}z" stroke="var(--ink)" stroke-width="1.3"/>
+      <path d="M${m} ${235 - s}v${-d}h${s}v${d}zM${m + s} ${235 - s}h${d}v${s}h${-d}z" fill="var(--accent)" fill-opacity=".25"/><path d="M${m + s} ${235 - s}v${-d}h${d}v${d}z" fill="var(--accent)"/>
       <text x="${m + s / 2}" y="${235 - s / 2 + 5}" text-anchor="middle">2 by 2</text></svg>`;
   };
   const now = { title: "How fast is now?", about: "a falling stone, and what a speedometer knows",
@@ -215,7 +215,7 @@ const Month1 = (() => {
   // A small drawing of a curve, for answers you tap. It is scaled to fit, with the zero line dashed.
   function sketch(f, label) {
     const pts = range(0, 10, .2).map(x => [x, f(x)]), top = Math.max(...pts.map(p => Math.abs(p[1])));
-    return `<svg viewBox="0 0 120 90" role="img" aria-label="${label}"><path d="M4 45H116" stroke="#8b8983" stroke-dasharray="2 5"/><path d="M${pts.map(([x, v]) => `${(4 + x * 11.2).toFixed(1)} ${(45 - v / top * 38).toFixed(1)}`).join("L")}" stroke="currentColor" stroke-width="2"/></svg>`;
+    return `<svg viewBox="0 0 120 90" role="img" aria-label="${label}"><path d="M4 45H116" stroke="var(--faint)" stroke-dasharray="2 5"/><path d="M${pts.map(([x, v]) => `${(4 + x * 11.2).toFixed(1)} ${(45 - v / top * 38).toFixed(1)}`).join("L")}" stroke="currentColor" stroke-width="2"/></svg>`;
   }
   const hills = { title: "Reading hills", about: "the tide, and how steep a curve is",
     idea: ["slope", "How steep a curve is at each point. Drawn as a curve of its own, it is the derivative."],
@@ -466,7 +466,7 @@ const Month1 = (() => {
         others: [["20 + 400 e<sup>−0.2t</sup>", "The 20 was the room. Where is the painkiller heading?"], ["400 − 0.2t", "That takes off the same little bit every hour. Does it clear most at the start?"]] },
       lead: "One solution, many worlds:", head: ["in", "start", "heading for", "k"], rows: [["coffee", "90°", "20°", "0.02 a minute"], ["painkiller", "400 mg", "0", "0.2 an hour"], ["iced tea", "5°", "20°", "0.02 a minute"]] }),
 
-    K.explain({ title: "T′ = −0.02 (T − 20), and it starts at 90.", ask: "Say it aloud, to someone who has never seen a symbol: what does this line say, and what do you get out of it?",
+    K.explain({ title: `<span class="signs">T′ = −0.02 (T − 20)</span>, and it starts at 90.`, ask: "Say it aloud, to someone who has never seen a symbol: what does this line say, and what do you get out of it?",
       own: "The coffee cools by 2% of its gap to the room every minute, and it starts at 90. That's all you need to know how warm it is at any moment: the gap shrinks like e, on top of a room at 20.",
       keep: "Say how it changes, say where it starts, and the whole curve follows.", next: "That was month 1. Now comes a week with nothing planned. If you feel like it, explain the coffee to somebody, with only a pen." })
   ] };
