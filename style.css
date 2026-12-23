@@ -1,11 +1,10 @@
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 
-/* Flux's built-in look, the simple theme. /themes.css on the launchpad's site is loaded after this file and sets the same names for the theme in use. */
+/* Flux's built-in look, in the colors of the simple theme. /themes.css on the launchpad's site is loaded after this file and sets the same names for the theme in use. */
 :root { color-scheme: light; --paper: #f6f5f1; --ink: #1b1b1b; --soft: #66645f; }
 [data-mode=dark] { color-scheme: dark; --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; }
 /* Flux's own colors, made from the theme's. The accent is always a quiet green, a different one for each theme, because lessons and quizzes speak of "the green line". */
-html { --serif: "Fraunces", Georgia, serif;
-  --faint: color-mix(in srgb, var(--soft) 85%, var(--paper)); --ghost: color-mix(in srgb, var(--soft) 50%, var(--paper)); --rule: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
+html { --faint: color-mix(in srgb, var(--soft) 85%, var(--paper)); --ghost: color-mix(in srgb, var(--soft) 50%, var(--paper)); --rule: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
 html[data-theme=autumn] { --accent: #45632b; }
 html[data-theme=autumn][data-mode=dark] { --accent: #b4cf73; }
 html[data-theme=ocean] { --accent: #146b52; }
@@ -206,14 +205,14 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 
 #mode svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 [data-mode=dark] #mode circle { fill: currentColor; }
 /* Settings: each theme's name is in its own typeface, with no samples. */
-/* Autumn and ocean: the serif for names, headlines and questions. Formulas, tables and charts keep the plain typeface, where the signs are clearest. */
-html:not([data-theme=simple]) {
-  & h1, & .title { font-family: var(--serif); font-weight: 800; letter-spacing: -.025em; }
-  & h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+/* The chosen typeface is for names, headlines and questions. Formulas, tables and charts keep the plain typeface, where the signs are clearest. */
+html[data-font] {
+  & h1, & .title { font-family: var(--title); font-weight: 600; letter-spacing: -.025em; }
+  & h2 { font-family: var(--title); font-weight: 500; letter-spacing: -.015em; }
   & .signs { font-family: "Inter", sans-serif; font-weight: 500; letter-spacing: 0; }
   & .version h2 { font-family: inherit; font-weight: 400; letter-spacing: 0; }
-  & .brand { font-family: var(--serif); font-weight: 900; letter-spacing: -.03em; }
+  & .brand { font-family: var(--title); font-weight: 600; letter-spacing: -.03em; }
   & .brand small { font-family: "Inter", sans-serif; font-weight: 300; letter-spacing: 0; }
-  & .start b { font-family: var(--serif); font-size: 3.6rem; font-weight: 900; letter-spacing: -.035em; }
-  & .named { font-family: var(--serif); font-weight: 800; letter-spacing: -.03em; }
+  & .start b { font-family: var(--title); font-size: 3.6rem; font-weight: 600; letter-spacing: -.035em; }
+  & .named { font-family: var(--title); font-weight: 600; letter-spacing: -.03em; }
 }

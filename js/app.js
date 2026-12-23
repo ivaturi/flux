@@ -1,7 +1,7 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.5.0";
+  const VERSION = "0.6.0";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
   const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M19.2 12.0L21.6 12.0M17.1 17.1L18.8 18.8M12.0 19.2L12.0 21.6M6.9 17.1L5.2 18.8M4.8 12.0L2.4 12.0M6.9 6.9L5.2 5.2M12.0 4.8L12.0 2.4M17.1 6.9L18.8 5.2"/></svg>`;
@@ -98,22 +98,28 @@
   // Settings, laid out as in every app: theme, sync and launchpad; what only Flux has; version and sources. The look is /settings.css, on the launchpad's site.
   const row = (to, text, note = "") => `<a class="s-row" href="${to}"><span>${text}</span><span class="s-note">${note} &nbsp;→</span></a>`;
   // Theme: the launchpad's, or one of Flux's own (js/theme.js). Hidden where the themes can't be loaded.
-  const THEME_NOTES = { autumn: "maple in light, bonfire in dark", ocean: "shore in light, deep in dark", simple: "the first look, in light or dark" };
+  const THEME_NOTES = { autumn: "maple in light, bonfire in dark", ocean: "shore in light, deep in dark", simple: "plain paper, in light or dark" };
+  const FACE_NOTES = { lora: "a soft serif", space: "a crisp sans" };
   function themeRows() {
     if (!FluxTheme.available) return "";
     const choice = (id, name, note) => `<button class="s-row s-${id}" role="radio" aria-checked="${(id || null) === FluxTheme.own()}" data-theme-pick="${id}"><span><b>${name}</b> <em>in use</em><small>${note}</small></span>${id ? `<i aria-hidden="true"></i>` : ""}</button>`;
+    const face = (id, name, note) => `<button class="s-row s-${id}" role="radio" aria-checked="${(id || null) === FluxTheme.ownFont()}" data-font-pick="${id}"><span><b>${name}</b> <em>in use</em><small>${note}</small></span></button>`;
     return `<p class="s-label">theme</p>
-      <div role="radiogroup" aria-label="theme">${choice("", "same as launchpad", "follows the theme you pick there")}${FluxTheme.THEMES.map(x => choice(x, x, THEME_NOTES[x])).join("")}</div>`;
+      <div role="radiogroup" aria-label="theme">${choice("", "same as launchpad", "follows the theme you pick there")}${FluxTheme.THEMES.map(x => choice(x, x, THEME_NOTES[x])).join("")}</div>
+      <p class="s-label">typeface</p>
+      <div role="radiogroup" aria-label="typeface">${face("", "same as launchpad", "follows the typeface you pick there")}${FluxTheme.FONTS.map(x => face(x, x, FACE_NOTES[x])).join("")}</div>`;
   }
   function settings() {
     app.innerHTML = `<div class="settings"><header class="top"><span>settings</span>${close("#home")}</header>
       ${themeRows()}
       <div class="s-group">${row("#sync", "github sync", Store.hasToken() ? "connected" : "not connected")}${row("/", "launchpad", "your other apps")}</div>
       <div class="s-group">${row("#versions", `flux ${VERSION}`, "release notes")}${row("#sources", "sources")}</div></div>`;
-    all("[data-theme-pick]").forEach(b => b.onclick = () => {
-      FluxTheme.pick(b.dataset.themePick || null);
+    all("[data-theme-pick], [data-font-pick]").forEach(b => b.onclick = () => {
+      const y = scrollY, kind = "themePick" in b.dataset ? "theme" : "font", id = b.dataset[kind + "Pick"];
+      if (kind === "theme") FluxTheme.pick(id || null); else FluxTheme.pickFont(id || null);
       settings();
-      $(`[data-theme-pick="${b.dataset.themePick}"]`).focus({ preventScroll: true });
+      scrollTo(0, y);
+      $(`[data-${kind}-pick="${id}"]`).focus({ preventScroll: true });
     });
   }
   function sources() {
@@ -121,7 +127,7 @@
     app.innerHTML = `<div class="settings"><header class="top"><span>sources</span>${close("#settings")}</header>
       <p class="s-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson. Neither is connected with Flux.</p>
       <p class="s-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
-      <p class="s-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typefaces are ${link("fonts/Inter-OFL.txt", "Inter")} and, in autumn and ocean, Fraunces (SIL Open Font License).</p>
+      <p class="s-print">The ${link("https://github.com/ivaturi/flux", "code")} is MIT licensed. The typefaces are ${link("/fonts/Lora-OFL.txt", "Lora")}, ${link("/fonts/SpaceGrotesk-OFL.txt", "Space Grotesk")} and ${link("fonts/Inter-OFL.txt", "Inter")} (SIL Open Font License).</p>
       <p class="s-print">Nothing you do here is counted, or sent anywhere except to your own gist.</p></div>`;
   }
 
