@@ -15,19 +15,20 @@ const Quiz = (() => {
   }
 
   function menu(app) {
+    // As in Fika, Bora and Agora. Locked: a bare number. Open: a ring. Every question right: green.
     const passed = Store.passed(), all = Quizzes.list.flatMap(steps);
     const mark = q => {
       const done = passed[q.id], wait = waits(q), label = `aria-label="${title(q)}, ${done ? "done" : wait || "open"}"`;
-      return isOpen(q) ? `<a class="${done ? "done" : ""}" href="#quiz-${q.id}" ${label}>${STEPS[q.step - 1]}</a>` : `<span role="img" ${label}>${STEPS[q.step - 1]}</span>`;
+      return isOpen(q) ? `<a class="${done ? "all" : "open"}" href="#quiz-${q.id}" ${label}><i>${q.step}</i></a>` : `<span role="img" ${label}><i>${q.step}</i></span>`;
     };
     const row = set => {
       const own = steps(set), shut = !own.some(isOpen);
-      return `<li class="${set.kind}${shut ? " shut" : ""}"><span class="n">${set.kind === "lesson" ? set.lessons[0] : ""}</span><span>${set.kind === "lesson" ? Lessons.list[set.lessons[0] - 1].title : set.name}</span>${shut ? `<span class="n">${waits(own[0])}</span>` : `<span class="steps">${own.map(mark).join("")}</span>`}</li>`;
+      return `<li class="${shut ? "" : "now"}"><span class="n">${set.kind === "lesson" ? set.lessons[0] : ""}</span><span>${set.kind === "lesson" ? Lessons.list[set.lessons[0] - 1].title : set.kind === "test" ? `test on ${set.name}` : set.name}</span>${shut ? `<span class="n">${waits(own[0])}</span>` : `<span class="steps">${own.map(mark).join("")}</span>`}</li>`;
     };
-    app.innerHTML = `<div class="page wide"><header class="top"><span>quizzes</span><a href="#home">close</a></header>
-      <p class="soft part">Look closely, then try things out, then explain. Answer every question right and the next one opens. One you miss comes back at the end.</p>
+    app.innerHTML = `<div class="page"><header class="top"><span>quiz</span><a href="#home">close</a></header>
+      <p class="lead">1 is to look closely, 2 to try things out, 3 to explain. Answer every question right and the next one opens. One you miss comes back at the end.</p>
       <ul class="sets">${Quizzes.list.map(row).join("")}</ul>
-      <p class="small-print">${all.filter(q => passed[q.id]).length} of ${all.length} done. They never hold up the next lesson.</p></div>`;
+      <p class="note">${all.filter(q => passed[q.id]).length} of ${all.length} done. They never hold up the next lesson.</p></div>`;
   }
 
   // Each kind of question as a page like those in the lessons. miss() is called when a tap doesn't fit.

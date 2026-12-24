@@ -1,7 +1,7 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.7.0";
+  const VERSION = "0.8.0";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
   const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M19.2 12.0L21.6 12.0M17.1 17.1L18.8 18.8M12.0 19.2L12.0 21.6M6.9 17.1L5.2 18.8M4.8 12.0L2.4 12.0M6.9 6.9L5.2 5.2M12.0 4.8L12.0 2.4M17.1 6.9L18.8 5.2"/></svg>`;
@@ -15,13 +15,11 @@
   function home() {
     const f = Store.finished(), next = Lessons.list.findIndex((_, i) => !f[i + 1]) + 1, started = next && Store.placeIn(next).page > 0, quiz = Quiz.suggest();
     app.innerHTML = `<header class="top"><button id="mode" role="switch" aria-checked="${FluxTheme.dark()}" aria-label="dark mode">${SUN}</button></header>
-      <div class="bench"><div><p class="brand">flux <small>flow</small></p><p class="soft" style="margin:0">learn how change works</p>
-        ${next ? `<a class="start" href="#lesson-${next}"><small>month ${monthOf(next)} · ${Lessons.months[monthOf(next) - 1][0].toLowerCase()}</small><b>lesson ${next}</b><span class="soft">${started ? "carry on where you left off" : Lessons.list[next - 1].about}</span></a>`
-          : `<a class="start" href="#notebook"><small>month ${monthOf(written)} · ${Lessons.months[monthOf(written) - 1][0].toLowerCase()}</small><b>done</b><span class="soft">Now a week with nothing planned. Your notebook has what you found, and month ${monthOf(written) + 1} is being written.</span></a>`}
-        ${quiz ? `<p><a class="link" href="#quiz-${quiz.id}">quiz on ${quiz.set.name}: ${Quizzes.STEPS[quiz.step - 1]}</a></p>` : ""}<p style="margin:0"><a class="link" href="#course">all 24 lessons</a></p></div>
-      <ol class="months">${Lessons.months.map(([name, , end], i) => `<li><small>month ${i + 1}</small><br><b>${name}</b><p>${end}</p></li>`).join("")}
-        <li class="goal"><small>the goal, after three months</small><h2>Hang a weight on a string. Work out on paper how long one swing takes. Then time it, and be right.</h2></li></ol></div>
-      <nav class="bottom quietly"><span><a href="#notebook">notebook</a><a href="#quizzes">quizzes</a><a href="#activity">activity</a></span><a href="#settings">settings</a></nav>`;
+      <div class="home"><p class="brand">flux <small>flow</small></p><p class="note">learn how change works</p>
+        ${next ? `<a class="start" href="#lesson-${next}"><small>month ${monthOf(next)} · ${Lessons.months[monthOf(next) - 1][0].toLowerCase()}</small><b>lesson ${next}</b><span>${started ? "carry on where you left off" : Lessons.list[next - 1].about}</span></a>`
+          : `<a class="start" href="#notebook"><small>month ${monthOf(written)} · ${Lessons.months[monthOf(written) - 1][0].toLowerCase()}</small><b>done</b><span>Now a week with nothing planned. Your notebook has what you found, and month ${monthOf(written) + 1} is being written.</span></a>`}
+        ${quiz ? `<a class="quiet" href="#quiz-${quiz.id}">quiz on ${quiz.set.name}: ${Quizzes.STEPS[quiz.step - 1]}</a>` : ""}<a class="quiet" href="#course">all 24 lessons</a></div>
+      <nav class="bottom quietly"><span><a href="#notebook">notebook</a><a href="#quizzes">quiz</a><a href="#activity">activity</a></span><a href="#settings">settings</a></nav>`;
     $("#mode").onclick = FluxTheme.toggle;
   }
 
@@ -47,23 +45,26 @@
     scrollTo(0, 0);
   }
 
+  // Every lesson, a line each, as in Agora and Bora. Each month says what you can do at the end of it.
   function course() {
-    const f = Store.finished();
-    app.innerHTML = `<header class="top"><span>three months, 24 lessons</span>${close("#home")}</header>
-      <div class="columns">${Lessons.months.map(([name, about, , list], m) => `<section><p class="soft" style="font-size:.9rem">month ${m + 1}</p><h2 style="margin:0">${name}</h2><p class="soft" style="margin:.2rem 0 .8rem">${about}</p>
-        <ol>${list.map(([title, idea], i) => {
-          const n = m * 8 + i + 1, line = `<span>${n <= written ? `<a class="hot" href="#lesson-${n}">${title}</a>` : title}<small>${f[n] ? `finished ${when(f[n])}` : idea}</small></span>`;
-          return `<li><span class="n">${i + 1}</span>${line}</li>`;
-        }).join("")}</ol></section>`).join("")}</div>
-      <p class="soft">Eight lessons in three weeks, then a week with nothing planned: for the experiment, for catching up, or for rest. The lessons in green are ready; the others are being written.</p>`;
+    const f = Store.finished(), next = Lessons.list.findIndex((_, i) => !f[i + 1]) + 1;
+    const row = ([title, idea], n) => {
+      const text = `<span class="n">${(n - 1) % 8 + 1}</span><span>${title}<small>${idea}</small></span><span class="n">${f[n] ? when(f[n]) : n === next ? "next" : ""}</span>`;
+      return `<li>${n <= written ? `<a href="#lesson-${n}">${text}</a>` : `<div>${text}</div>`}</li>`;
+    };
+    app.innerHTML = `<header class="top"><span>lessons</span>${close("#home")}</header>
+      <div class="columns">${Lessons.months.map(([name, about, end, list], m) => `<section class="level"><h2>month ${m + 1} · ${name.toLowerCase()}</h2>
+        <p class="note">${about}</p><ol class="lessons">${list.map((l, i) => row(l, m * 8 + i + 1)).join("")}</ol><p class="note">At the end: ${end[0].toLowerCase()}${end.slice(1)}</p></section>`).join("")}</div>
+      <p class="note">Eight lessons in three weeks, then a week with nothing planned: for the experiment, for catching up, or for rest. Month ${monthOf(written)} is ready; the others are being written.</p>`;
   }
 
-  // The ideas you've met, in the order you met them, each with the sentence worth keeping.
+  // The ideas you've met, each with the sentence worth keeping. One line per lesson, folded, as in Agora and Bora. The newest starts open.
   function notebook() {
-    const f = Store.finished(), met = Lessons.list.map((l, i) => ({ ...l, n: i + 1 })).filter(l => f[l.n]);
-    app.innerHTML = `<div class="page"><header class="top"><span>notebook</span>${close("#home")}</header>${met.length ? met.map(l => `<section class="entry"><h2 class="hot">${l.idea[0]}</h2><p>${l.idea[1]}</p><p class="soft">${l.keep}</p>
-        <p class="small-print"><a href="#lesson-${l.n}">lesson ${l.n}, ${l.title.toLowerCase()}</a> · ${when(f[l.n])}</p></section>`).join("")
-      : `<p class="part soft">Nothing here yet. Each idea lands here, in plain words, when you finish its lesson.</p>`}</div>`;
+    const f = Store.finished(), met = Lessons.list.map((l, i) => ({ ...l, n: i + 1 })).filter(l => f[l.n]).reverse();
+    app.innerHTML = `<div class="page"><header class="top"><span>notebook</span>${close("#home")}</header>${met.length ? met.map((l, i) => `<details class="entry" ${i ? "" : "open"}><summary><span class="n">${l.n}</span><span>${l.idea[0]}</span></summary>
+        <p>${l.idea[1]}</p><p class="soft">${l.keep}</p>
+        <p class="note"><a href="#lesson-${l.n}">lesson ${l.n}, ${l.title.toLowerCase()}</a> <span style="white-space: nowrap">· ${when(f[l.n])}</span></p></details>`).join("")
+      : `<p class="lead">Nothing here yet. Each idea lands here, in plain words, when you finish its lesson.</p>`}</div>`;
   }
 
   // ---- Activity: the days you worked, and what you did. A record, not a score, so nothing here counts days in a row. ----
@@ -76,7 +77,7 @@
     const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, i) => cells.slice(i * 7, i * 7 + 7));
     const turn = by => { const d = new Date(y, m - 1 + by, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
     const did = n => { const q = Quizzes.get(n); if (q) return `<div class="part"><h2>${Quiz.title(q)}</h2><p class="soft">quiz, ${Store.passed()[n] === picked ? "every question right" : "worked on"}</p></div>`; const l = Lessons.list[n - 1]; return l ? `<div class="part"><h2>${l.title}</h2><p class="soft">lesson ${n}, ${f[n] === picked ? "finished this day" : "worked on"}</p>${f[n] && f[n] <= picked ? `<p class="hot">${l.keep}</p>` : ""}</div>` : ""; };
-    app.innerHTML = `<header class="top"><span>activity</span>${close("#home")}</header><div class="bench">
+    app.innerHTML = `<header class="top"><span>activity</span>${close("#home")}</header><div class="bench diary">
       <div><div class="turn"><button data-turn="-1" aria-label="Earlier month">←</button><h2>${new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</h2><button data-turn="1" aria-label="Later month">→</button></div>
         <table class="calendar"><thead><tr>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => `<th scope="col">${d}</th>`).join("")}</tr></thead>
         <tbody>${weeks.map(w => `<tr>${w.map(cell).join("")}</tr>`).join("")}</tbody></table></div>

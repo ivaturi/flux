@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.8.0 · Fewer lines (2026-12-24)
+
+**What's new for you**
+
+- Most of the horizontal lines are gone: on the home screen, in the notebook, the quizzes, the worked answers and around the formulas. Space keeps things apart instead.
+- The home screen is laid out as in Agora and Bora, and fits on one screen. The three months, and what you can do at the end of each, are on the lessons page.
+- The lessons page has the day you finished each lesson on the right, and "next" beside the one to do now.
+- The notebook has one line per lesson. Tap it to unfold the idea. The newest starts open.
+- Quizzes are numbered as in the other apps: 1 is look, 2 is try, 3 is explain. A ring is open, and green is done.
+- In activity, the days you worked are in a circle.
+
+**What we're testing**
+
+- Does Flux feel like one of the same family now?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.7.0 · Slate (2026-12-24)
 
 **What's new for you**

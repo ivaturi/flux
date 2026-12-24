@@ -8,7 +8,7 @@ const Lessons = (() => {
     ["Rules with one start", "See what a rule will do before you solve it.", "Predict a real cup in your kitchen, then measure it.", [
       ["Arrows everywhere", "a map of every possible curve"], ["Where it settles", "resting points, steady and shaky"], ["When steps go wrong", "how a computer can be fooled"], ["Pulling it apart", "solving by separating"],
       ["The crowded pond", "growth that runs out of room"], ["One fish too many", "tipping points"], ["Filling and leaking", "two things at once"], ["Your own cup", "predict it, then measure it"]]],
-    ["Things that swing", "Rules about how the change itself changes.", "Predict a real pendulum on paper, then time it.", [
+    ["Things that swing", "Rules about how the change itself changes.", "Hang a weight on a string. Work out on paper how long one swing takes. Then time it, and be right.", [
       ["A push, not a speed", "second order"], ["Two starting facts", "where it is and how fast it moves"], ["The spring", "why it overshoots"], ["Round and round", "a swing is the shadow of a circle"],
       ["Stiffer, heavier", "what sets the beat"], ["The pendulum", "why weight doesn't matter"], ["Dying away", "friction, three ways"], ["Your own pendulum", "predict it, then time it"]]]
   ];
