@@ -1,5 +1,6 @@
 // Month 1, change: eight lessons, from a cooling cup to a differential equation solved on paper.
 // Each lesson: about (one line on home), idea (its word and meaning, for the notebook), keep (the sentence worth keeping), pages.
+// `book` is the chapter to read next in Calculus Made Easy: title, link and, where it helps, a note. `sources` are others worth reading after the lesson: title and link.
 // Every lesson has a page that asks why the rule must be so. `sums` is the arithmetic behind the pages, which the test checks; the quizzes use it too.
 const Month1 = (() => {
   const K = typeof Kit !== "undefined" ? Kit : require("./kit.js"), C = typeof Chart !== "undefined" ? Chart : require("./chart.js");
@@ -15,6 +16,8 @@ const Month1 = (() => {
   const cup = { title: "The cup that slows down", about: "a cup of coffee, a pen and some paper",
     idea: ["differential equation", "A rule that says how fast something changes, from how it is right now."],
     keep: "The gap sets the loss, and the loss shrinks the gap.",
+    book: ["The preliminary terrors", "https://calculusmadeeasy.org/1.html"],
+    sources: [["Cream in your coffee: now, or later? A test", "https://vernier.com/vernier-ideas/cooling-coffee"]],
     pages: [
     K.guess({ title: "A cup of coffee goes from 90° to 40° in an hour.", text: "It lost 50°. The room is at 20°. You forget the cup for one more hour.",
       ask: "How warm is it then? Slide the ring.", stops: range(-10, 60, 1), from: 40, show: v => num(v) + "°",
@@ -112,6 +115,9 @@ const Month1 = (() => {
   const steps = { title: "Smaller steps", about: "one hour, cut finer and finer",
     idea: ["limit", "The one number that answers close in on, as the steps shrink towards nothing."],
     keep: "The smaller the step, the less it misses. The answers close in on one number.",
+    book: ["On different degrees of smallness", "https://calculusmadeeasy.org/2.html"],
+    sources: [["Archimedes and his 96 sides", "https://www.pbs.org/wgbh/nova/archimedes/pi-nf.html"],
+      ["Small steps to orbit: the maths in Hidden Figures", "https://www.aip.org/inside-science/exploring-the-math-in-hidden-figures"]],
     pages: [
     K.guess({ title: "Two people work out the same cup. One gets 40°. The other gets 6°, colder than the room.",
       text: "Both use your rule: 2% of the gap every minute, so 10% in five minutes. The first takes the hour in twelve steps. The second takes it in one step, and 60 × 2% is 120% of the gap.",
@@ -161,6 +167,10 @@ const Month1 = (() => {
   const now = { title: "How fast is now?", about: "a falling stone, and what a speedometer knows",
     idea: ["derivative", "How fast something changes at this very instant."],
     keep: "Speed right now is where the average is heading, as the time shrinks.",
+    book: ["Simplest cases", "https://calculusmadeeasy.org/4.html", "It writes dy/dx where Flux writes y′."],
+    sources: [["Feynman on speed, and a driver who argues with a cop", "https://www.feynmanlectures.caltech.edu/I_08.html"],
+      ["Zeno: why an arrow can't move", "https://plato.stanford.edu/entries/paradox-zeno/#Arro"],
+      ["Galileo's ramp: 1, 3, 5, 7", "https://catalogue.museogalileo.it/multimedia/InclinedPlaneBis.html"]],
     pages: [
     K.guess({ title: "A stone falls 5 metres in the first second, and 20 metres in two.", text: "The distance is 5 × time × time. At exactly two seconds you take a photo. In the photo it isn't moving at all.",
       ask: "How fast is it falling at that instant?", stops: range(0, 40, 1), from: 10, show: v => v + " m/s",
@@ -220,6 +230,9 @@ const Month1 = (() => {
   const hills = { title: "Reading hills", about: "the tide, and how steep a curve is",
     idea: ["slope", "How steep a curve is at each point. Drawn as a curve of its own, it is the derivative."],
     keep: "Where a curve turns, its slope passes through zero.",
+    book: ["Geometrical meaning of differentiation", "https://calculusmadeeasy.org/10.html"],
+    sources: [["A president, inflation and the slope of a slope", "https://divisbyzero.com/2008/10/27/calculus-in-politics/"],
+      ["The sailors' rule for the tide, hour by hour", "https://en.wikipedia.org/wiki/Rule_of_twelfths"]],
     pages: [
     K.guess({ title: "The tide is highest at three o'clock.", text: "It was at its middle level at midnight, and it will be lowest at nine. The numbers are made up, the shape isn't.",
       ask: "When does the water rise fastest?", stops: range(0, 3, .5), from: 2, show: v => v === 0 ? "at midnight" : `${v} h after midnight`,
@@ -277,6 +290,8 @@ const Month1 = (() => {
   const adding = { title: "Adding it back up", about: "a car with a broken trip meter",
     idea: ["integral", "Many thin slices of how fast, added up into how much."],
     keep: "Many thin boxes of speed × time add up to the distance.",
+    book: ["Integration", "https://calculusmadeeasy.org/17.html"],
+    sources: [["Babylon: Jupiter's path from the area under its speed", "https://www.nationalgeographic.com/science/article/160128-math-geometry-babylon-jupiter-astronomy-space"]],
     pages: [
     K.guess({ title: "A car pulls away. The speedometer works, the trip meter doesn't.", text: "Its speed is 2 × the seconds since the start: 2 metres a second after one second, 20 after ten. At a steady 20 it would have gone 200 metres.",
       ask: "How far did it get in those ten seconds?", stops: range(0, 200, 5), from: 150, show: v => v + " m", draw: () => ({ ...car, label: "Speed rises steadily from 0 to 20 metres a second in ten seconds", lines: [{ f: t => 2 * t }], tags: [[10, 20, "20"]] }) }),
@@ -315,6 +330,9 @@ const Month1 = (() => {
   const back = { title: "There and back", about: "why slopes and sums undo each other",
     idea: ["the fundamental theorem of calculus", "The slope of a running total is the thing you're adding up. Slopes and sums undo each other."],
     keep: "Slopes take a total apart, sums put it back. Only the start gets lost.",
+    book: ["Integrating as the reverse of differentiating", "https://calculusmadeeasy.org/18.html"],
+    sources: [["Newton against Leibniz: who was first?", "https://amsi.org.au/ESA_Senior_Years/SeniorTopic3/3b/3b_4history_2.html"],
+      ["How calculus came about, from the Greeks on", "https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/"]],
     pages: [
     K.guess({ title: "The falling stone again. Its distance is 5t², and the slope of that is its speed, 10t.", text: "Now go the other way: add up a speed of 10t for two seconds, with thin boxes, as you did with the car. The space under the line is a triangle, 2 wide and 20 tall.",
       ask: "How many metres does that make?", stops: range(0, 40, 1), from: 10, show: v => v + " m",
@@ -371,6 +389,8 @@ const Month1 = (() => {
   const like = { title: "What grows like itself", about: "one krona, a generous bank and the number e",
     idea: ["e", "2.718…, the number that makes a curve its own slope."],
     keep: "Growing by a share of itself, all the time, is what e<sup>t</sup> does: its slope is its own height.",
+    book: ["True compound interest and organic growth", "https://calculusmadeeasy.org/14.html"],
+    sources: [["How e was found, starting from a bank", "https://mathshistory.st-andrews.ac.uk/HistTopics/e/"]],
     pages: [
     K.guess({ title: "A very generous bank pays 100% interest a year. You put in 1 krona.", text: "Paid once, at the end of the year, you have 2. Paid as 50% twice, the second payment also counts the first, and you have 2.25. Now they pay a tiny bit every second.",
       ask: "How many kronor after a year?", stops: range(2, 10, .1), from: 5, show: v => v.toFixed(1),
@@ -421,6 +441,8 @@ const Month1 = (() => {
   const line = { title: "The coffee in one line", about: "write the rule in symbols, then solve it",
     idea: ["solution", "The curve that obeys a differential equation at every moment, and begins where you say."],
     keep: "Say how it changes, say where it starts, and the whole curve follows.",
+    book: ["The die-away curve", "https://calculusmadeeasy.org/14b.html"],
+    sources: [["Carbon-14: the same curve, used as a clock", "https://news.uchicago.edu/explainer/what-is-carbon-14-dating"]],
     pages: [
     K.guess({ title: "How warm is the coffee after 47 minutes?", text: "It starts at 90° in a 20° room, and loses 2% of its gap a minute. You could take 47 steps. By the end of this lesson you'll need none.",
       ask: "First, by eye", stops: range(20, 90, 1), from: 60, show: v => v + "°", draw: g => C.coffee({ label: "90 degrees at the start, and your guess at 47 minutes", minutes: 60, dots: [[0, 90]], tags: [[0, 90]], ring: [47, g] }) }),

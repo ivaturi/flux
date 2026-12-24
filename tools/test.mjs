@@ -16,6 +16,7 @@ list.forEach((l, i) => {
   assert.ok(named > 2, `${l.title}: experiment and reason come before the name`);
   assert.ok(text.slice(0, named).some(t => t.includes("on paper")), `${l.title}: something to work out by hand`);
   assert.ok(text.at(-1).includes(l.keep.toLowerCase()), `${l.title}: ends with the sentence worth keeping`);
+  assert.ok(l.sources.length && [l.book, ...l.sources].every(([name, url]) => name && url.startsWith("https://")), `${l.title}: something to read after it`);
   for (const t of TERMS) {
     const by = list.findIndex(x => x.idea[0].includes(t));
     if (i <= by) text.slice(0, i === by ? named : undefined).forEach((page, n) => assert.ok(!page.includes(t), `${l.title}, page ${n + 1}: uses "${t}" before it is named`));

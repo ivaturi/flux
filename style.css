@@ -125,7 +125,10 @@ p + .formula { margin-top: .8rem; }
 .entry .n { font-size: .85rem; color: var(--soft); }
 .entry > :not(summary) { margin-left: 1.9rem; }
 .entry > :last-child { margin-bottom: 1.4rem; }
-.entry a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+/* Where to read more, after a lesson, in activity and in the notebook. */
+.readings { margin-top: 1rem; }
+.readings a { display: inline-block; padding: .5rem 0; }
+.entry a, .readings a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .3em; }
 
 /* Heat both ways, as bars */
 .flows p { margin-top: .5rem; font-size: .95rem; color: var(--soft); }

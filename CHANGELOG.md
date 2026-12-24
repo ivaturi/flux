@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.9.0 · Something to read after every lesson (2026-12-24)
+
+**What's new for you**
+
+- Every lesson ends with where to read more: a chapter of Calculus Made Easy, and one to three pages by others. They appear once you've said your explanation aloud.
+- Among them: Feynman on a driver who argues with a cop about speed, Babylonians who worked out Jupiter's path from an area, and whether to put the cream in your coffee now or later.
+- You'll find them again in activity, on the day you finished the lesson, and in the notebook.
+
+**What we're testing**
+
+- Which of them do you open, and which do you finish?
+
+**Known gaps**
+
+- Some chapters of the book go further than the lesson does, and end with exercises. Stop where it stops being fun.
+- The links open other people's pages, so they need a connection, and one of them may move some day.
+
 ## 0.8.0 · Fewer lines (2026-12-24)
 
 **What's new for you**
