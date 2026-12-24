@@ -9,7 +9,7 @@ Live at https://ivaturi.github.io/flux/. Static site: plain JS, no build step, p
 - [Ideas parking lot](docs/ideas.md)
 - [Changelog](CHANGELOG.md)
 
-Run locally: `python3 -m http.server` and open it in a browser. The themes come from `/themes.css` on the launchpad's site (repo `ivaturi.github.io`); without it, Flux shows its built-in simple look. Test after any change: `node tools/test.mjs`.
+Run locally: `python3 -m http.server` and open it in a browser. The themes and the page where you choose one come from `/themes.css` and `/looks.js` on the launchpad's site (repo `ivaturi.github.io`); without them, Flux shows its built-in simple look. Test after any change: `node tools/test.mjs`.
 
 ## How it's put together
 
@@ -20,7 +20,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes come 
 - `js/month1-quizzes.js`: the quizzes of month 1, in the kinds of question from `js/questions.js`, with the experiments in `js/quiz-labs.js`. The test works out their numbers a second way.
 - `js/quizzes.js`: which quizzes there are, and what opens when. `js/quiz.js` plays and lists them.
 - `js/app.js`: home, playing a lesson, the course, notebook, activity, settings, sync and versions.
-- `js/theme.js`: the theme, the typeface and light or dark, the launchpad's or Flux's own.
+- `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Flux's own.
 - `js/store.js`: progress and gist sync.
 
 A push to `main` runs the test and deploys.

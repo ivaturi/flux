@@ -5,12 +5,11 @@
 [data-mode=dark] { color-scheme: dark; --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; }
 /* Flux's own colors, made from the theme's. The accent is always a quiet green, a different one for each theme, because lessons and quizzes speak of "the green line". */
 html { --faint: color-mix(in srgb, var(--soft) 85%, var(--paper)); --ghost: color-mix(in srgb, var(--soft) 50%, var(--paper)); --rule: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
-html[data-theme=autumn] { --accent: #45632b; }
-html[data-theme=autumn][data-mode=dark] { --accent: #b4cf73; }
+/* For slate and the seasons, whose papers are all about as light or as dark; ocean and simple have their own after it. */
+html[data-theme]:where(:not([data-theme=simple])) { --accent: #2a6245; }
+html[data-theme]:where(:not([data-theme=simple]))[data-mode=dark] { --accent: #9ad6a6; }
 html[data-theme=ocean] { --accent: #146b52; }
 html[data-theme=ocean][data-mode=dark] { --accent: #6fd6a0; }
-html[data-theme=slate] { --accent: #2a6245; }
-html[data-theme=slate][data-mode=dark] { --accent: #9ad6a6; }
 html, html[data-theme=simple] { --accent: #2b6a55; }
 html[data-theme=simple] { --soft: #66645f; --faint: #8b8983; --ghost: #c8c6c0; --rule: #d9d7d1; }
 html[data-theme=simple][data-mode=dark] { --accent: #7cc4a4; --soft: #a5a39d; --faint: #85837d; --ghost: #5d5c57; --rule: #383836; }
