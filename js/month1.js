@@ -19,7 +19,7 @@ const Month1 = (() => {
     book: ["The preliminary terrors", "https://calculusmadeeasy.org/1.html"],
     sources: [["Cream in your coffee: now, or later? A test", "https://vernier.com/vernier-ideas/cooling-coffee"]],
     pages: [
-    K.guess({ title: "A cup of coffee goes from 90° to 40° in an hour.", text: "It lost 50°. The room is at 20°. You forget the cup for one more hour.",
+    K.guess({ title: "A cup of coffee goes from 90° to 40° in an hour.", text: "It lost 50°. The room is at 20°. You forget the cup for one more hour. (The numbers are made up. A real cup is a little messier.)",
       ask: "How warm is it then? Slide the ring.", stops: range(-10, 60, 1), from: 40, show: v => num(v) + "°",
       draw: g => C.coffee({ label: "90 degrees at the start, 40 after one hour, and your guess at two hours", minutes: 120, low: -10, dots: [[0, 90], [60, 40]], tags: [[0, 90], [60, 40]], ring: [120, g] }),
       say: g => g < 20 ? "That's colder than the room. Could the room do that to a cup? Keep it in mind, and watch what happens." : "Keep it in mind. Let's go back to the start and watch closely." }),
@@ -46,7 +46,7 @@ const Month1 = (() => {
         };
       } },
 
-    { left: `<h2>Why the gap, and not the temperature?</h2><p>Start from one thing: the warmer something is, the more heat it gives off. That goes for the coffee. It goes for the room too.</p>
+    { left: `<h2>Why the gap, and not the temperature?</h2><p>Start from one thing: the warmer something is, the more heat it gives off. That goes for the coffee. It goes for the room too. Say that every extra degree adds the same amount.</p><p class="soft">That's a simplification, and a good one for a cup with a lid. The bars count from 0°. Things at 0° give off heat too, but that part is the same on both sides, so it cancels.</p>
         <div class="flows part"></div>${K.slider("warm", "The coffee is at", range(0, 90, 5))}`,
       right: `<p class="soft" id="wait">Slide the coffee from hot to cold, and watch what's left over.</p><div id="q" hidden></div>`,
       wire({ $, ready }) {
@@ -59,7 +59,7 @@ const Month1 = (() => {
           if (t > 20 || !$("#q").hidden) return;
           $("#wait").hidden = true; $("#q").hidden = false;
           K.pick($("#q"), { ask: "One cup is at 90° in a sauna at 60°. The same kind of cup is at 50° in a room at 20°. Which loses heat faster?", right: "they lose the same",
-            text: "Both are 30° above their surroundings. What goes out minus what comes back depends only on the difference. So the gap isn't just a pattern in a table: it has to be the gap.",
+            text: "Both are 30° above their surroundings. If every degree counts the same, what goes out minus what comes back depends only on the difference. So the gap isn't just a pattern in a table: it follows from how heat goes both ways. Real cups come close. One that steams without a lid loses some extra.",
             others: [["the cup at 90°", "It gives off more, true. How much does the sauna give back?"], ["the cup at 50°", "Its room gives back less. But how much does the cup give off to begin with?"]] }, ready);
         }));
       } },
@@ -86,7 +86,7 @@ const Month1 = (() => {
           if (c.start < c.room) $("[data-f=up]").className = "ok";
           if (!gap) $("[data-f=flat]").className = "ok";
           if (gap >= 20 && Math.abs(after(12, c) - c.room) <= 1) $("[data-f=fast]").className = "ok";
-          if (all(".finds .ok").length === 3) { $(".found").textContent = "The start is where the line begins. The room is where it's heading. The share is how fast it gets there: a wide, thin cup lets heat out quickly, a full mug has more to lose. The rule never changed."; ready(); }
+          if (all(".finds .ok").length === 3) { $(".found").textContent = "The start is where the line begins. The room is where it's heading. The share is how fast it gets there: a wide, thin cup lets heat out quickly, a big full mug has more heat in it, so it cools more slowly. The rule never changed."; ready(); }
         };
         K.slide($, "start", range(0, 90, 5), 90, v => v + "°", v => change("start", v));
         K.slide($, "room", range(0, 40, 5), 20, v => v + "°", v => change("room", v));
@@ -97,8 +97,8 @@ const Month1 = (() => {
 
     K.name({ saw: "A rule that says how fast something changes, from how it is right now.", word: "differential equation", text: "The rule only knows about this moment. Give it a start, and moment by moment it draws the whole curve.",
       lead: "Yours, written down:", formula: `loss in 5 min = <b>¹⁄₁₀</b> × (<b>T</b> − <b>20</b>)`,
-      meaning: [["T", "how warm the coffee is right now"], ["20", "the room, where it's heading"], ["T − 20", "the gap, which decides everything"], ["¹⁄₁₀", "the share, which depends on the cup"]],
-      note: "Strictly, a differential equation speaks of this very instant, not of the next five minutes. Closing that gap is lesson 2." }),
+      meaning: [["T", "how warm the coffee is as the five minutes begin"], ["20", "the room, where it's heading"], ["T − 20", "the gap, which decides everything"], ["¹⁄₁₀", "the share, which depends on the cup"]],
+      note: "Strictly, a differential equation speaks of this very instant, not of the next five minutes. Lesson 2 gets from one to the other." }),
 
     K.elsewhere({ q: { ask: "Does it still work somewhere else? Say that every hour, a body clears a fifth of the painkiller still in it. When does it clear the most?", right: "in the first hour",
         text: "Most there, so most cleared.", others: [["the same every hour", "A fifth of what's still there. Is as much still there later on?"], ["in the last hours", "How much is left to take a fifth of by then?"]] },
@@ -119,30 +119,31 @@ const Month1 = (() => {
     sources: [["Archimedes and his 96 sides", "https://www.pbs.org/wgbh/nova/archimedes/pi-nf.html"],
       ["Small steps to orbit: the maths in Hidden Figures", "https://www.aip.org/inside-science/exploring-the-math-in-hidden-figures"]],
     pages: [
-    K.guess({ title: "Two people work out the same cup. One gets 40°. The other gets 6°, colder than the room.",
-      text: "Both use your rule: each minute the coffee loses 2% of the gap that's left. But both measure the gap only at the start of a step, and act as if it stays put until the next one. The first takes twelve steps of five minutes, 10% each time. The second takes the hour in one step, and 60 × 2% is 120% of the gap.",
+    K.guess({ title: "Two people predict the same cup. After an hour, one says 40°, the other 6°.",
+      text: "Both know that at every moment, the coffee cools at 2% of its gap a minute. That's how fast right now, like 50 km an hour. But they look at the gap only when a step begins, and pretend it stays put until the next. The first takes twelve steps of five minutes, 10% each, as you did in lesson 1. The second takes one of an hour: 60 × 2% is 120% of the gap. Neither is exact.",
       ask: "And with sixty steps of one minute?", stops: range(20, 60, 1), from: 40, show: v => v + "°",
       draw: g => C.coffee({ label: "Two answers for one hour, 40 and 6 degrees, and your guess", minutes: 60, dots: [[0, 90], [60, inSteps(5)], [60, inSteps(60)]], tags: [[0, 90], [60, inSteps(60)]], ring: [60, g] }) }),
 
-    K.homing({ title: "Cut the hour finer and finer. Where does the coffee end up?", ask: "One step is", stops: STEPS, show: stepName, head: ["step", "after an hour"], result: s => inSteps(s).toFixed(1) + "°",
+    K.homing({ title: "Cut the hour finer and finer. Where do the predictions end up?", ask: "One step is", stops: STEPS, show: stepName, head: ["step", "prediction for one hour"], result: s => inSteps(s).toFixed(1) + "°",
+      note: s => s === 60 ? "This line is a prediction, not the coffee: dead straight for an hour. Real coffee slows down as the gap shrinks, and never gets below 20°." : s >= 5 ? "Still a prediction: straight from dot to dot, with a new look at the gap at each." : "",
       draw: (s, finished) => C.coffee({ label: `The hour in steps of ${stepName(s)}`, minutes: 60, under: true, lines: [...(finished ? [{ f: t => smooth(t), look: "thin" }] : []), { pts: range(0, 60 / s, 1).map(i => [i * s, inSteps(s, i * s)]) }], dots: s >= 5 ? range(0, 60 / s, 1).map(i => [i * s, inSteps(s, i * s)]) : [], tags: [[60, inSteps(s)]] }),
-      q: { ask: "Keep cutting. What happens to the answer?", right: "it closes in on one number", text: "About 41.1°. Even your 40° from last time was a little off. The corners have gone, and what's left is a smooth curve.",
+      q: { ask: "Keep cutting. What happens to the answer?", right: "it closes in on one number", text: "About 41.1°. That's what the rule really says: a smooth curve, no straight bits. (Lesson 1's cup lost a full tenth every five minutes. That's a little faster, about 2.1% a minute.)",
         others: [["it keeps climbing for ever", "Look at the last few jumps: 1.4, then 1, then 0.3. Are they growing?"], ["it changes at random", "Every finer step moved it the same way. By more each time, or by less?"]] } }),
 
     K.ask({ draw: () => C.coffee({ label: "One step of 30 minutes, drawn as a straight line, falls below the smooth curve", minutes: 60, under: true, lines: [{ f: t => smooth(t), look: "thin" }, { pts: [[0, 90], [30, inSteps(30, 30)]] }], dots: [[0, 90], [30, inSteps(30, 30)]], tags: [[30, inSteps(30, 30)]] }),
-      left: `<p class="soft">Green: one step of 30 minutes. The thin line: what the coffee does.</p>`,
-      right: `<h2>Why does a big step go too low?</h2><p class="soft">At 90° the gap is 70, and 2% of that is 1.4° a minute. One step of 30 minutes takes 1.4° off, thirty times.</p>`,
+      left: `<p class="soft">Green: one step of 30 minutes, a straight line. The thin curve: what the rule says when it's followed at every moment.</p>`,
+      right: `<h2>Why does a big step go too low?</h2><p class="soft">At 90° the gap is 70, and 2% of that is 1.4° a minute. One step of 30 minutes takes 1.4° off, thirty times, and lands on 48°.</p>`,
       q: { ask: "What did the step forget?", right: "the gap was shrinking all along", text: "After ten minutes the coffee no longer loses 1.4° a minute, but the step still does. A step believes that nothing changes while it lasts. The shorter it is, the closer that comes to being true.",
-        others: [["the room gets colder", "The room stays at 20° throughout. What does change while the coffee cools?"], ["the rule stopped working", "2% of the gap is true at every moment. Which gap did the step use, though?"]] } }),
+        others: [["the room gets colder", "The room stays at 20° throughout. What does change while the coffee cools?"], ["the rule stopped working", "2% a minute of the gap is true at every moment. Which gap did the step use, though?"]] } }),
 
-    K.paper({ given: ["A cup is at 60°, in a 20° room. It loses 2% of its gap every minute.", "Work out ten minutes twice: first in one step of ten minutes, then in two steps of five."], question: "Which two temperatures do you get?",
-      hint: "Ten minutes at 2% a minute is 20%. The gap is 40, so take off 20% of 40. For the second way, take 10% of 40 first, find the new gap, then take 10% of that.",
+    K.paper({ given: ["A cup is at 60°, in a 20° room. At every moment it cools at 2% of its gap a minute.", "Work out ten minutes twice: first in one step of ten minutes, then in two steps of five."], question: "Which two temperatures do you get?",
+      hint: "A step keeps the first gap all the way, so ten minutes at 2% a minute is 20% of it. The gap is 40, so take off 20% of 40. For the second way, take 10% of 40 first, find the new gap, then take 10% of that.",
       q: { ask: "What did you get?", right: "52° and 52.4°", others: [["52° both times", "The first is right. After the first five minutes the gap is 36. What is 10% of that?"], ["48° and 48.6°", "That takes 20% of 60. A share of the temperature, or of the gap?"], ["52° and 51.6°", "In the second five minutes, does it lose more than in the first, or less?"]] },
       yes: "Yes. Two short steps end a little warmer.", head: ["way", "gap", "loses", "coffee"], rows: [["one step", "40", "8", "52°"], ["two steps, first", "40", "4", "56°"], ["two steps, second", "36", "3.6", "52.4°"]],
-      after: "With ever smaller steps it closes in on about 52.7°. You're already near, with a pen and two lines." }),
+      after: "Both are a little too low. With ever smaller steps it closes in on about 52.7°, and that's where the cup is. You're already near, with a pen and two lines." }),
 
     K.name({ saw: "The one number that the answers close in on, as the steps shrink towards nothing.", word: "limit", text: "You never have to take infinitely many steps. You only have to see where they're heading.",
-      formula: `answer(<b>step</b>) → <b>41.1°</b>, as <b>step → 0</b>`, meaning: [["step", "how long you pretend that nothing changes"], ["→ 0", "shorter than any length you care to name"], ["41.1°", "where the answers are heading"]],
+      formula: `answer(<b>step</b>) → <b>about 41.1°</b>, as <b>step → 0</b>`, meaning: [["step", "how long you pretend that nothing changes"], ["→ 0", "shorter than any length you care to name"], ["41.1°", "where the answers are heading"]],
       note: "Everything in calculus is built on this one move: do it in steps, then ask where it's heading as they shrink." }),
 
     K.elsewhere({ q: { ask: "Draw a shape with equal sides inside a circle that is 1 across. With 6 sides, the way round it is 3. With 12 it's 3.106, with 24 it's 3.133, with 96 it's 3.141. Where is that heading?", right: "to the way round the circle", text: "More sides, smaller corners. The circle is where they're heading, and that number is π.",
@@ -150,7 +151,7 @@ const Month1 = (() => {
       head: ["coffee", "circle"], rows: [["one step", "one straight side"], ["what a step misses", "the sliver outside a side"], ["steps of 6 seconds", "a shape with 96 sides"], ["41.1°", "π = 3.14159…"]] }),
 
     K.explain({ title: "One step gave 6°. Six hundred steps gave 41.1°.", ask: "Say it aloud: why are small steps better, and why don't you need infinitely many?",
-      own: "A step pretends that nothing changes while it lasts. In a short one, hardly anything does. The answers crowd together around one number, and you can see which.",
+      own: "A step draws a straight line, as if nothing changes while it lasts. In a short one, hardly anything does. The answers crowd together around one number, and you can see which.",
       keep: "The smaller the step, the less it misses. The answers close in on one number.", next: "Next time: if a step takes no time at all, nothing moves. So how can anything have a speed right now?" })
   ] };
 
@@ -172,7 +173,7 @@ const Month1 = (() => {
       ["Zeno: why an arrow can't move", "https://plato.stanford.edu/entries/paradox-zeno/#Arro"],
       ["Galileo's ramp: 1, 3, 5, 7", "https://catalogue.museogalileo.it/multimedia/InclinedPlaneBis.html"]],
     pages: [
-    K.guess({ title: "A stone falls 5 metres in the first second, and 20 metres in two.", text: "The distance is 5 × time × time. At exactly two seconds you take a photo. In the photo it isn't moving at all.",
+    K.guess({ title: "A stone falls 5 metres in the first second, and 20 metres in two.", text: "The distance is 5 × time × time. (Rounded: it's nearer 4.9, and we leave out the air.) At exactly two seconds you take a photo. In the photo it isn't moving at all.",
       ask: "How fast is it falling at that instant?", stops: range(0, 40, 1), from: 10, show: v => v + " m/s",
       draw: () => ({ label: "Distance fallen: 5 metres after 1 second, 20 after 2", name: "metres fallen", x: [0, 3], y: [0, 45], xt: [[0], [1, "1 s"], [2, "2 s"], [3, "3 s"]], yt: [[0], [20], [40]], lines: [{ f: fallen }], dots: [[1, 5], [2, 20]], notes: [[1, 5, "5 m", true], [2, 20, "20 m", true]] }),
       say: () => "Keep it in mind. A photo can't tell. But two photos, very close together, can." }),
@@ -209,7 +210,7 @@ const Month1 = (() => {
       formula: `s = 5t², so <b>s′ = 10t</b>`, meaning: [["s", "how far the stone has fallen"], ["t²", "time × time"], ["s′", "read it as “how fast s is changing”"], ["t² → 2t", "the two strips of the square"]],
       note: "Now lesson 1 can be said properly. T′ is how fast the coffee's temperature is changing right now, and the rule is about T′." }),
 
-    K.elsewhere({ q: { ask: "A square field has sides of 10 metres. Each side grows by one centimetre, 0.01 metres. About how much land do you gain?", right: "0.2 square metres", text: "Two strips, each 10 metres long and 0.01 wide. The corner is a postage stamp.",
+    K.elsewhere({ q: { ask: "A square field has sides of 10 metres. Each side grows by one centimetre, 0.01 metres. About how much land do you gain?", right: "0.2 square metres", text: "Two strips, each 10 metres long and 0.01 wide. The corner is one square centimetre, smaller than a postage stamp.",
         others: [["0.1 square metres", "That's one strip. How many sides have a strip?"], ["0.0001 square metres", "That's only the corner. What about the long strips?"]] },
       head: ["stone", "field"], rows: [["time", "side"], ["time × time", "area"], ["a moment later", "a little wider"], ["speed: 2t, five times over", "growth: 2 × the side"]] }),
 
@@ -234,7 +235,7 @@ const Month1 = (() => {
     sources: [["A president, inflation and the slope of a slope", "https://divisbyzero.com/2008/10/27/calculus-in-politics/"],
       ["The sailors' rule for the tide, hour by hour", "https://en.wikipedia.org/wiki/Rule_of_twelfths"]],
     pages: [
-    K.guess({ title: "The tide is highest at three o'clock.", text: "It was at its middle level at midnight, and it will be lowest at nine. The numbers are made up, the shape isn't.",
+    K.guess({ title: "The tide is highest at three o'clock.", text: "It was at its middle level at midnight, and it will be lowest at nine. The numbers are made up, and real tides are a little less regular: this is the simplest shape a tide can have.",
       ask: "When does the water rise fastest?", stops: range(0, 3, .5), from: 2, show: v => v === 0 ? "at midnight" : `${v} h after midnight`,
       draw: g => ({ label: "The tide over 12 hours: highest at 3, lowest at 9", name: "metres above the middle", x: [0, 12], y: [-2.5, 2.5], xt: hours, yt: [[-2, "−2"], [0], [2]], lines: [{ pts: [[0, 0], [12, 0]], look: "dash" }, { f: tide }], ring: [g, tide(g)] }) }),
 
@@ -274,9 +275,9 @@ const Month1 = (() => {
       formula: `<b>h</b> is the height, <b>h′</b> is its slope`, meaning: [["h′ > 0", "climbing"], ["h′ = 0", "flat: often a top or a bottom"], ["h′ < 0", "falling"], ["h′ large", "steep, however high or low you are"]],
       note: "How high and how steep are two different questions. The tide is steepest where it's in the middle, and flat where it's highest." }),
 
-    K.elsewhere({ q: { ask: "The news says inflation fell from 4% to 2%. What did prices do?", right: "they rose, only more slowly", text: "Inflation is the slope of prices. A smaller slope is still a climb.",
+    K.elsewhere({ q: { ask: "The news says inflation fell from 4% to 2%. What did prices do?", right: "they rose, only more slowly", text: "Inflation is the slope of prices, counted as a share of the price. A smaller slope is still a climb.",
         others: [["they fell by 2%", "Is 2% inflation above zero or below it? Which way do prices go then?"], ["they stood still", "They'd stand still at 0%. What is the slope now?"]] },
-      head: ["tide", "prices"], rows: [["height of the water", "price level"], ["metres an hour", "inflation"], ["high tide: slope is zero", "prices peak at 0% inflation"], ["falling water", "inflation below zero"]] }),
+      head: ["tide", "prices"], rows: [["height of the water", "price level"], ["metres an hour", "inflation, in % a year"], ["high tide: slope is zero", "prices peak at 0% inflation"], ["falling water", "inflation below zero"]] }),
 
     K.explain({ title: "High tide is when the water stands still.", ask: "Say it aloud: why is the water never moving fast at its highest point?",
       own: "If it were still rising there, it would be higher a moment later, so that wouldn't be the top. Going from rising to falling, it has to pass through standing still.",
@@ -288,8 +289,8 @@ const Month1 = (() => {
   const boxed = n => range(0, n - 1, 1).reduce((sum, i) => sum + 2 * (i * 10 / n) * (10 / n), 0);
   const car = { name: "metres a second", x: [0, 10], y: [0, 22], xt: [[0], [5, "5 s"], [10, "10 s"]], yt: [[0], [10], [20]] };
   const adding = { title: "Adding it back up", about: "a car with a broken trip meter",
-    idea: ["integral", "Many thin slices of how fast, added up into how much."],
-    keep: "Many thin boxes of speed × time add up to the distance.",
+    idea: ["integral", "What the sum of many thin slices of how fast closes in on, as they get thinner: how much."],
+    keep: "Add up thin boxes of speed × time. The thinner they are, the closer to the distance.",
     book: ["Integration", "https://calculusmadeeasy.org/17.html"],
     sources: [["Babylon: Jupiter's path from the area under its speed", "https://www.nationalgeographic.com/science/article/160128-math-geometry-babylon-jupiter-astronomy-space"]],
     pages: [
@@ -311,7 +312,7 @@ const Month1 = (() => {
       q: { ask: "What did you get?", right: "18 metres, and exactly 24", others: [["30 metres, and exactly 24", "Your boxes use the speed at the end of each second. That's fair, and a bit too much. What do the speeds at the start give?"], ["18 metres, and exactly 48", "48 is the whole box, 4 × 12. How much of it lies under the line?"], ["18 metres, and exactly 18", "Do the boxes fill all the space under the line?"]] },
       yes: "Yes: 18 with boxes, 24 exactly.", head: ["way", "sum", "metres"], rows: [["four boxes", "0 + 3 + 6 + 9", "18"], ["the triangle", "½ × 4 × 12", "24"]], after: "Boxes from the end of each second give 30. The truth is squeezed in between." }),
 
-    K.name({ saw: "Many thin slices of how fast, added up into how much.", word: "integral", text: "Again a limit does the work: more and more slices, thinner and thinner, heading for one number.",
+    K.name({ saw: "Many thin slices of how fast, added up. As they get thinner, the sum closes in on how much.", word: "integral", text: "Again a limit does the work: more and more slices, thinner and thinner, heading for one number.",
       formula: `distance = <b>∫</b> <b>v</b> <b>dt</b>`, meaning: [["∫", "a stretched S, for sum"], ["v", "the speed at that moment"], ["dt", "a sliver of time, as thin as you like"], ["v dt", "one thin box: speed × time"]],
       note: "Read it aloud as “add up speed times a sliver of time”. That's all it says." }),
 
@@ -321,7 +322,7 @@ const Month1 = (() => {
 
     K.explain({ title: "No trip meter, and still you know it went 100 metres.", ask: "Say it aloud: how do you get a distance out of nothing but speeds?",
       own: "Cut the time into slivers so short that the speed hardly changes. In each, distance is speed × time, a thin box. Add up all the boxes, and see where the sum is heading as they get thinner.",
-      keep: "Many thin boxes of speed × time add up to the distance.", next: "Next time: slopes take a curve apart, sums build one up. Is that a coincidence?" })
+      keep: "Add up thin boxes of speed × time. The thinner they are, the closer to the distance.", next: "Next time: slopes take a curve apart, sums build one up. Is that a coincidence?" })
   ] };
 
   // ---------------- 6. There and back ----------------
@@ -349,7 +350,7 @@ const Month1 = (() => {
           C.redraw();
           if (far < 8 || !$("#q").hidden) return;
           $("#q").hidden = false;
-          K.pick($("#q"), { ask: "What is the slope of the total, wherever you stop?", right: "the speed at that moment", text: "Fast above, steep below. Slow above, nearly flat below. Every single time.",
+          K.pick($("#q"), { ask: "What is the slope of the total, wherever you stop?", right: "the speed at that moment", text: "Fast above, steep below. Slow above, gentle below. Every single time.",
             others: [["the distance so far", "That's the height of the lower curve. How steep is it?"], ["always the same", "Compare 1.6 seconds with 4.7. Is it equally steep?"]] }, ready);
         };
         look(K.slide($, "time", range(0, 8, .1), 1, v => `${v} s`, look));
@@ -359,7 +360,7 @@ const Month1 = (() => {
 
     K.ask({ draw: () => ({ label: "The area so far, and one thin new slice at a speed of 4", name: "metres a second", x: [0, 5], y: [0, 6], xt: [[0], [2, "2 s"], [4, "4 s"]], yt: [[0], [2], [4]], areas: [{ f: speed, from: 0, to: SLICE }, { f: speed, from: SLICE, to: SLICE + .09, look: "strong" }], lines: [{ f: speed }], tags: [[SLICE, 4, "4 m/s"]] }),
       right: `<h2>Why must it be the speed?</h2><p class="soft">You've added everything up to now. Let one hundredth of a second more go by. The speed is 4 metres a second, and the total gains one thin box.</p>`,
-      q: { ask: "How much does the total gain?", right: "0.04 metres", text: "4 × 0.01. And slope is what you gain, divided by the time it took: 0.04 ÷ 0.01 is 4. The sliver of time cancels, and the speed is what's left. It couldn't be anything else.",
+      q: { ask: "About how much does the total gain?", right: "0.04 metres", text: "4 × 0.01, very nearly. Slope is what you gain, divided by the time it took: 0.04 ÷ 0.01 is 4. The sliver of time cancels, and the speed is what's left. The speed did change a tiny bit during that sliver. Make it thinner and thinner, and that bit shrinks to nothing: the slope is exactly the speed.",
         others: [["4 metres", "That would take a whole second. How long is the sliver?"], ["0.01 metres", "That's how wide the box is. How tall is it?"]] } }),
 
     K.paper({ given: ["You know that the slope of t² is 2t. So adding up a speed of 2t gives t².", "A cyclist rides at 2t metres a second. At the start they were already 7 metres from the door."], question: "How far from the door are they after 3 seconds?",
@@ -370,14 +371,14 @@ const Month1 = (() => {
 
     K.name({ saw: "The slope of a running total is the very thing you're adding up.", word: "the fundamental theorem of calculus", text: "A big name for something you could now explain to a child. It's what makes the hard direction easy: to add something up, look for a curve that has it as its slope.",
       formula: `s′ = <b>v</b> &nbsp;⇄&nbsp; s = <b>∫ v dt + C</b>`, meaning: [["→", "take slopes: total to speed"], ["←", "add up: speed to total"], ["C", "where you began, which slopes can't see"], ["t² ⇄ 2t", "a pair that you know by heart"]],
-      note: "Another pair: t³ ⇄ 3t². Let a cube grow, and it gains three slabs, each as big as one of its faces." }),
+      note: "Another pair: t³ ⇄ 3t². Let a cube grow a little, and it gains three slabs, each as big as one of its faces. The thin bits along the edges stop mattering, like the corner of the square." }),
 
     K.elsewhere({ q: { ask: "You find a list of every deposit and withdrawal this year, but not the balance on 1 January. Can you work out today's balance?", right: "no, only how much it has changed", text: "Adding up the changes gives the change. Where it began is a separate fact.",
         others: [["yes, just add them all up", "Say they add up to 500. Is that what's in the account if there were 2,000 on 1 January?"], ["no, the list says nothing about it", "It does say something. What do you know once you've added it up?"]] },
       head: ["cyclist", "bank account"], rows: [["speed", "money in or out each day"], ["distance", "balance"], ["7 metres from the door", "the balance on 1 January"], ["take slopes", "read the list off the balances"]] }),
 
     K.explain({ title: "Take a total apart into slopes. Add the slopes up. You're back.", ask: "Say it aloud: why, and what gets lost on the way?",
-      own: "The next sliver adds speed × time to the total. Divide by that time and you have the speed again. But slopes only know about change, so where you began is lost.",
+      own: "The next thin sliver adds speed × time to the total. Divide by that time and you have the speed again. But slopes only know about change, so where you began is lost.",
       keep: "Slopes take a total apart, sums put it back. Only the start gets lost.", next: "Next time: is there a curve that is its own slope?" })
   ] };
 
@@ -425,10 +426,10 @@ const Month1 = (() => {
       yes: "Yes, about 2.44.", head: ["after", "gains", "kronor"], rows: [["3 months", "0.25", "1.25"], ["6 months", "0.3125", "1.5625"], ["9 months", "0.391", "1.953"], ["a year", "0.488", "2.441"]], after: "Look at the gains: each is a quarter of what was there. More there, more gained. It's the coffee, going up." }),
 
     K.name({ saw: "The number that makes a curve its own slope.", word: "e", text: "2.71828…, and like π it never ends. Nobody chose it. It turns up wherever something grows or shrinks by a share of itself, all the time.",
-      formula: `(<b>e<sup>t</sup></b>)′ = <b>e<sup>t</sup></b>`, meaning: [["e<sup>t</sup>", "t copies of e, multiplied together"], ["′", "how fast it changes"], ["=", "as steep as it is high"], ["e<sup>−kt</sup>", "the same, but shrinking: its slope is −k times its height"]],
-      note: "The small k is the share. For 2% a minute, k is 0.02." }),
+      formula: `(<b>e<sup>t</sup></b>)′ = <b>e<sup>t</sup></b>`, meaning: [["e<sup>t</sup>", "t copies of e, multiplied together, and smoothly filled in between"], ["′", "how fast it changes"], ["=", "as steep as it is high"], ["e<sup>−kt</sup>", "the same, but shrinking: its slope is −k times its height"]],
+      note: "The small k is the share, as a speed: at 2% a minute, k is 0.02." }),
 
-    K.elsewhere({ q: { ask: "Which of these changes like itself?", right: "a gap that loses 2% of itself every minute", text: "It's your coffee. Start with a gap of 70, let it shrink like e<sup>−0.02t</sup>, and after an hour 21.1 is left. The room adds 20. That's 41.1°, the number that all your small steps were heading for.",
+    K.elsewhere({ q: { ask: "Which of these changes like itself?", right: "a gap that shrinks at 2% of itself a minute, at every moment", text: "It's your coffee. Start with a gap of 70, let it shrink like e<sup>−0.02t</sup>, and after an hour 21.1 is left. The room adds 20. That's 41.1°, the number that all your small steps were heading for in lesson 2.",
         others: [["a candle that burns down 2 cm an hour", "Does it burn faster when it's taller?"], ["a salary that rises by 1,000 a year", "Is the rise bigger when the salary is bigger?"]] },
       lead: "Two kinds of change:", head: ["a fixed amount", "a share of itself"], rows: [["the candle", "the coffee's gap"], ["the salary, plus 1,000", "savings, plus 3%"], ["a straight line", "a curve made of e"]] }),
 
@@ -444,10 +445,10 @@ const Month1 = (() => {
     book: ["The die-away curve", "https://calculusmadeeasy.org/14b.html"],
     sources: [["Carbon-14: the same curve, used as a clock", "https://news.uchicago.edu/explainer/what-is-carbon-14-dating"]],
     pages: [
-    K.guess({ title: "How warm is the coffee after 47 minutes?", text: "It starts at 90° in a 20° room, and loses 2% of its gap a minute. You could take 47 steps. By the end of this lesson you'll need none.",
+    K.guess({ title: "How warm is the coffee after 47 minutes?", text: "It starts at 90° in a 20° room, and at every moment it cools at 2% of its gap a minute. You could take 47 steps and get close. By the end of this lesson you'll need none, and be exact.",
       ask: "First, by eye", stops: range(20, 90, 1), from: 60, show: v => v + "°", draw: g => C.coffee({ label: "90 degrees at the start, and your guess at 47 minutes", minutes: 60, dots: [[0, 90]], tags: [[0, 90]], ring: [47, g] }) }),
 
-    K.ask({ left: `<h2>Say the rule, one piece at a time.</h2>${K.table(["in words", "in symbols"], [["how warm it is", "T"], ["how fast that changes, right now", "T′"], ["the gap to the room", "T − 20"], ["2% of it, every minute", "0.02 × (T − 20)"]])}`,
+    K.ask({ left: `<h2>Say the rule, one piece at a time.</h2>${K.table(["in words", "in symbols"], [["how warm it is", "T"], ["how fast that changes, right now", "T′"], ["the gap to the room", "T − 20"], ["2% of that, a minute", "0.02 × (T − 20)"]])}`,
       right: `<p class="soft">One thing is missing. The coffee is above the room, so the gap is a number above zero. But the coffee is cooling.</p>`,
       q: { ask: "Which line is the coffee?", right: "T′ = −0.02 (T − 20)", text: "The minus sign says “downhill, towards the room”. And it takes care of iced tea too: below 20 the gap is negative, two minuses make a plus, and it warms.",
         others: [["T′ = 0.02 (T − 20)", "At 90° this gives +1.4 a minute. Which way does the coffee go?"], ["T = −0.02 (T − 20)", "This speaks of how warm it is. Where is “how fast it changes”?"]] } }),
@@ -455,7 +456,7 @@ const Month1 = (() => {
     K.ask({ left: `<h2>Now solve it, from what you know.</h2><p>Look only at the gap, and call it G. The room stands still, so the gap changes exactly as fast as the coffee does: G′ = T′.</p><p>Then the rule becomes shorter:</p><p class="formula">G′ = −0.02 <b>G</b></p><p class="soft">In words: the slope is −0.02 times its own height.</p>`,
       right: `<p class="soft">You don't have to calculate. You've met a curve like that.</p>`,
       q: { ask: "Which curve has −0.02 times its own height as its slope, and starts at 70?", right: "G = 70 e<sup>−0.02t</sup>", text: "It shrinks like itself. Put the room back, and you have the whole future of the cup: T = 20 + 70 e<sup>−0.02t</sup>.",
-        others: [["G = 70 − 0.02t", "Its slope is −0.02 all the way: a straight line. Does it slow down as the gap shrinks?"], ["G = 70 e<sup>0.02t</sup>", "That's 2% more every minute. Which way should the gap go?"]] } }),
+        others: [["G = 70 − 0.02t", "Its slope is −0.02 all the way: a straight line. Does it slow down as the gap shrinks?"], ["G = 70 e<sup>0.02t</sup>", "That one grows, at 2% a minute. Which way should the gap go?"]] } }),
 
     { left: `<div class="plot"></div>${K.slider("time", "Check it at", range(0, 60, 1))}`,
       right: `<h2>Don't take it on trust. A solution must obey the rule at every moment.</h2><div id="read"></div>${K.found}`,
@@ -474,7 +475,7 @@ const Month1 = (() => {
         C.graph($(".plot"), () => C.coffee({ label: "The solution, with a ruler against it", minutes: 60, under: true, lines: [{ f: v => smooth(v) }, { pts: [[t - 14, smooth(t) + 14 * RATE * (smooth(t) - 20)], [t + 14, smooth(t) - 14 * RATE * (smooth(t) - 20)]], look: "thin" }], dots: [[t, smooth(t)]], ring: memory.guess == null ? null : [47, memory.guess] }));
       } },
 
-    K.paper({ given: ["A new cup starts at 60°, in the same 20° room, and loses the same 2% of its gap a minute.", "You may use that e<sup>−1</sup> is about 0.37."], question: "Write its solution in one line. How warm is it after 50 minutes?",
+    K.paper({ given: ["A new cup starts at 60°, in the same 20° room, and cools at the same 2% of its gap a minute.", "You may use that e<sup>−1</sup> is about 0.37."], question: "Write its solution in one line. How warm is it after 50 minutes?",
       hint: "What is the gap at the start? It takes the place of the 70. Then put 50 in for t: 0.02 × 50 is 1, so you need e<sup>−1</sup>.",
       q: { ask: "What did you get?", right: "T = 20 + 40 e<sup>−0.02t</sup>, about 35°", others: [["T = 20 + 60 e<sup>−0.02t</sup>, about 42°", "Put in t = 0. Does it start at 60°?"], ["T = 60 e<sup>−0.02t</sup>, about 22°", "Wait a very long time. Where does this one end up? And the coffee?"], ["T = 40 e<sup>−0.02t</sup>, about 15°", "That's the gap, and it's right. How warm is the coffee itself?"]] },
       yes: "Yes. You've solved a differential equation.", head: ["step", "working", "result"], rows: [["the gap at the start", "60 − 20", "40"], ["the solution", "", "T = 20 + 40 e<sup>−0.02t</sup>"], ["after 50 minutes", "20 + 40 × 0.37", "34.8°"], ["check the start", "20 + 40 × 1", "60°"]],
@@ -484,12 +485,12 @@ const Month1 = (() => {
       lead: "For any cup, in any room:", formula: `T = <b>room</b> + (<b>start</b> − <b>room</b>) e<sup>−kt</sup>`, meaning: [["room", "where it's heading"], ["start", "where it begins"], ["k", "the share: how leaky the cup is"], ["e<sup>−kt</sup>", "what's left of the gap, from 1 down towards 0"]],
       note: "The three sliders from lesson 1 are all here." }),
 
-    K.elsewhere({ q: { ask: "A body clears 20% of a painkiller an hour, all the time. You take 400 mg. Which line says how much is left?", right: "400 e<sup>−0.2t</sup>", text: "The place it's heading is zero, so there's no room to add. After five hours e<sup>−1</sup> is left, about 0.37 × 400 = 148 mg.",
+    K.elsewhere({ q: { ask: "At every moment, a body clears a painkiller at 20% an hour of what's still there. It starts with 400 mg. Which line says how much is left?", right: "400 e<sup>−0.2t</sup>", text: "The place it's heading is zero, so there's no room to add. After five hours e<sup>−1</sup> is left, about 0.37 × 400 = 148 mg.",
         others: [["20 + 400 e<sup>−0.2t</sup>", "The 20 was the room. Where is the painkiller heading?"], ["400 − 0.2t", "That takes off the same little bit every hour. Does it clear most at the start?"]] },
       lead: "One solution, many worlds:", head: ["in", "start", "heading for", "k"], rows: [["coffee", "90°", "20°", "0.02 a minute"], ["painkiller", "400 mg", "0", "0.2 an hour"], ["iced tea", "5°", "20°", "0.02 a minute"]] }),
 
     K.explain({ title: `<span class="signs">T′ = −0.02 (T − 20)</span>, and it starts at 90.`, ask: "Say it aloud, to someone who has never seen a symbol: what does this line say, and what do you get out of it?",
-      own: "The coffee cools by 2% of its gap to the room every minute, and it starts at 90. That's all you need to know how warm it is at any moment: the gap shrinks like e, on top of a room at 20.",
+      own: "At every moment the coffee cools at 2% a minute of the gap it has right then, and it starts at 90. That's all you need to know how warm it is at any moment: the gap shrinks like e, on top of a room at 20.",
       keep: "Say how it changes, say where it starts, and the whole curve follows.", next: "That was month 1. Now comes a week with nothing planned. If you feel like it, explain the coffee to somebody, with only a pen." })
   ] };
 

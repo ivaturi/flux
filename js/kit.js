@@ -48,16 +48,17 @@ const Kit = (() => {
     }
   });
 
-  // Try every stop of a slider, and watch the answers line up in a table; then the question. draw(value, finished) returns the chart.
-  const homing = ({ title, ask, stops, show, head, result, draw, q }) => ({
+  // Try every stop of a slider, and watch the answers line up in a table; then the question. draw(value, finished) returns the chart; note(value) says how to read it.
+  const homing = ({ title, ask, stops, show, head, result, draw, note, q }) => ({
     left: `<div class="plot"></div>`,
-    right: `<h2>${title}</h2>${slider("step", ask, stops)}<div id="tried"></div><div class="part" id="q" hidden></div>`,
+    right: `<h2>${title}</h2>${slider("step", ask, stops)}${note ? `<p class="soft part" id="note" aria-live="polite"></p>` : ""}<div id="tried"></div><div class="part" id="q" hidden></div>`,
     wire({ $, ready }) {
       const seen = new Set();
       let v, finished = false;
       const list = () => { $("#tried").innerHTML = table(head, stops.map(s => seen.has(s) ? [show(s), result(s)] : ["&nbsp;", ""]), "log"); };
       const look = now => {
         v = now; seen.add(v); list(); Chart.redraw();
+        if (note) { $("#note").textContent = note(v); $("#note").hidden = !note(v); $("#tried").className = note(v) ? "part" : ""; }
         if (seen.size === stops.length && $("#q").hidden) { $("#q").hidden = false; pick($("#q"), q, () => { finished = true; Chart.redraw(); ready(); }); }
       };
       look(slide($, "step", stops, stops[0], show, look));

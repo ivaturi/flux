@@ -2,19 +2,24 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
-## 0.9.1 · Which gap? (2026-12-24)
+## 0.9.1 · The maths, checked (2026-12-24)
 
 **What's new for you**
 
-- Lesson 2 opens with a clearer rule: the coffee loses 2% a minute of the gap that's left. It also says what the two people pretend, which is why neither answer is exact.
+- All eight lessons and 144 quiz questions were checked again: every number, and whether each sentence is really true or only nearly.
+- Lesson 2 says what the 2% means: how fast the coffee is cooling at each moment, not how much it loses in a whole minute. The same goes for every later lesson and quiz that uses it.
+- Lesson 2 also says that the lines made of steps are predictions, and why the 6° can't be right: a straight line for a whole hour, while the coffee slows down.
+- Lesson 1 says what it assumes about heat, and where a real cup differs.
+- Rounded numbers, simplified tides and sums that are only nearly right now say so.
 
 **What we're testing**
 
-- Is it clear now where the 40° and the 6° come from?
+- Is it clear now what is the coffee, what is the rule, and what is only a step's prediction?
 
 **Known gaps**
 
-- The first page now hints at the answer to a later one, "What did the step forget?"
+- The checks were done by Claude, not by a maths teacher. If something looks wrong, it may be.
+- Checked in a simulated phone and iPad only.
 
 ## 0.9.0 · Something to read after every lesson (2026-12-24)
 

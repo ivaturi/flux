@@ -38,6 +38,12 @@ rounds([60, 30, 10, 5, 1, .1].map(s => S.inSteps(s)), 1, ["6.0", "31.2", "38.4",
 near(S.smooth(60), 41.1, .05);
 rounds([S.inSteps(10, 10, 60), S.inSteps(5, 10, 60), S.smooth(10, 60)], 1, ["52.0", "52.4", "52.7"]);
 rounds([6, 12, 24, 96].map(n => n * Math.sin(Math.PI / n)), 3, ["3.000", "3.106", "3.133", "3.141"]);
+near(-Math.log(.9) / 5, .021, .0005); near(S.inSteps(30, 30), 48, 1e-9); near(S.smooth(20, 100), 73.6, .05);
+// The 2% is a rate at each moment. "Every minute it loses 2%" is a different cup, so no lesson or quiz may say that
+for (const name of ["js/month1.js", "js/month1-quizzes.js", "js/quiz-labs.js"]) {
+  const text = readFileSync(new URL("../" + name, import.meta.url), "utf8");
+  assert.ok(!/2% [^.,"]*every minute|every minute[^."]* 2%|each minute[^."]* 2%/i.test(text), `${name}: 2% is said as a rate, not as a loss per whole minute`);
+}
 // 3. How fast is now?
 rounds([1, .5, .1, .01, .001].map(h => S.average(2, h)), 3, ["25.000", "22.500", "20.500", "20.050", "20.005"]);
 rounds([S.fallen(3.1), S.average(3, .1), S.average(3, .01)], 2, ["48.05", "30.50", "30.05"]);
@@ -139,7 +145,7 @@ near(-cup(.02)(70), 1, 1e-9); assert.equal(cup(.1, 5)(5), -0);
 // lessons 1 to 3
 near(90 - fine(90, cup(.02), 10), 12.7, .02); rounds([walk(60, cup(.2), 1), walk(60, cup(.1), 2), walk(60, cup(.05), 4), fine(60, cup(.02), 10)], 1, ["52.0", "52.4", "52.6", "52.7"]);
 rounds([3, 2, 4].map(n => walk(1000, v => -.1 * v, n)).concat(fine(1000, v => -.1 * v, 3)), 0, ["729", "810", "656", "741"]);
-assert.equal((S.fallen(4) - S.fallen(2)) / 2, 30); near(-cup(.02)(40) * 60, 24, 1e-9); assert.ok(S.inSteps(30) < S.inSteps(1));
+assert.equal((S.fallen(4) - S.fallen(2)) / 2, 30); near(-cup(.02)(41) * 60, 25, .3); assert.ok(S.inSteps(30) < S.inSteps(1));
 // lessons 1 to 6
 near(sum(t => 4 - 2 * t, 4), 0, 1e-6); near(4 + sum(t => 6 * t, 3), 31, .01); assert.equal(20 * 2 - 5 * 4, 20);
 for (let t = 0; t < 6; t += .5) assert.ok(8 * t - 2 * t - t * t <= 9 && 8 * 3 - 2 * 3 - 9 === 9, "the pond is fullest at 3");

@@ -21,7 +21,7 @@ Puzzle, guess, try it, ask why, work it on paper, name it, use it elsewhere, exp
 5. One new idea at a time, built from the last one. Each lesson opens with the sentence kept from the one before.
 6. Rusty algebra is expected. A step that needs an old rule shows it there and then.
 7. Analogies are tested: each lesson moves the idea to a new situation and asks if it still holds.
-8. Checked: every number follows from its experiment, and invented numbers are said to be invented.
+8. Checked: every number follows from its experiment, and invented numbers are said to be invented. A sentence that is only nearly true, or true only if you assume something, says so. A step's prediction is never shown as if it were the thing itself. *(After Abhi's questions about lesson 2, 2026-12-24)*
 9. Calm, never gamified: no points, no streaks, no overdue list. You can stop on any page.
 10. iPad first, with as much detail as the maths needs. On the phone the two sides stack and scroll.
 11. Our own words. Anything adapted from a book is credited and carries that book's licence.

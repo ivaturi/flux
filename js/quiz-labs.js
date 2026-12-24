@@ -13,7 +13,7 @@ const QuizLabs = (() => {
     draw: s => { const pts = range(0, 6, 1).map(i => [i * 5, S.after(i, { start: s, room: 20, share: .1 })]); return C.coffee({ label: `Coffee from ${s} degrees over half an hour`, minutes: 60, under: true, lines: [{ pts }], dots: pts, tags: [pts.at(-1)] }); } });
 
   // Lesson 2: iced tea, warming in steps of different lengths
-  const icedTea = lab({ ask: "One step is", stops: [60, 30, 10, 5, 1], show: minutes, head: ["step", "after an hour"],
+  const icedTea = lab({ ask: "One step is", stops: [60, 30, 10, 5, 1], show: minutes, head: ["step", "prediction for one hour"],
     value: s => S.inSteps(s, 60, 0), unit: v => v.toFixed(1) + "°",
     draw: s => ({ label: `Iced tea warming in steps of ${minutes(s)}`, name: "degrees", x: [0, 60], y: [0, 30], xt: [[0], [30, "30 min"], [60, "1 hour"]], yt: [[0], [10], [20]], lines: [{ pts: [[0, 20], [60, 20]], look: "dash" }, { pts: range(0, 60 / s, 1).map(i => [i * s, S.inSteps(s, i * s, 0)]) }], notes: [[0, 20, "the room, 20°"]], tags: [[60, S.inSteps(s, 60, 0), `${Math.round(S.inSteps(s, 60, 0))}°`]] }) });
 
@@ -45,7 +45,7 @@ const QuizLabs = (() => {
     draw: n => { const pts = range(0, n, 1).map(k => [k / n, (1 - 1 / n) ** k]); return { label: `One krona, with the loss taken ${times(n)}`, name: "kronor", x: [0, 1], y: [0, 1.1], xt: [[0], [.5, "half a year"], [1, "1 year"]], yt: [[0], [.5], [1]], lines: [{ pts }], dots: n <= 12 ? pts : [], tags: [[1, pts.at(-1)[1], pts.at(-1)[1].toFixed(2)]] }; } });
 
   // Lesson 8: how long until half of the gap is gone, for cups that leak more or less
-  const halving = lab({ ask: "The share k, for each minute", stops: [.01, .02, .04, .08], show: k => String(k), head: ["k", "half the gap is gone after"],
+  const halving = lab({ ask: "The share k, a minute", stops: [.01, .02, .04, .08], show: k => String(k), head: ["k", "half the gap is gone after"],
     value: k => Math.LN2 / k, unit: v => `${Math.round(v)} min`,
     draw: k => C.coffee({ label: `A cup with k = ${k}, marked where half the gap is gone`, minutes: 120, under: true, lines: [{ f: t => 20 + 70 * Math.exp(-k * t) }], dots: [[Math.LN2 / k, 55]], tags: [[Math.LN2 / k, 55]] }) });
 
