@@ -120,7 +120,7 @@ const Month1 = (() => {
       ["Small steps to orbit: the maths in Hidden Figures", "https://www.aip.org/inside-science/exploring-the-math-in-hidden-figures"]],
     pages: [
     K.guess({ title: "Two people work out the same cup. One gets 40°. The other gets 6°, colder than the room.",
-      text: "Both use your rule: 2% of the gap every minute, so 10% in five minutes. The first takes the hour in twelve steps. The second takes it in one step, and 60 × 2% is 120% of the gap.",
+      text: "Both use your rule: each minute the coffee loses 2% of the gap that's left. But both measure the gap only at the start of a step, and act as if it stays put until the next one. The first takes twelve steps of five minutes, 10% each time. The second takes the hour in one step, and 60 × 2% is 120% of the gap.",
       ask: "And with sixty steps of one minute?", stops: range(20, 60, 1), from: 40, show: v => v + "°",
       draw: g => C.coffee({ label: "Two answers for one hour, 40 and 6 degrees, and your guess", minutes: 60, dots: [[0, 90], [60, inSteps(5)], [60, inSteps(60)]], tags: [[0, 90], [60, inSteps(60)]], ring: [60, g] }) }),
 

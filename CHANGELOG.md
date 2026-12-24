@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.9.1 · Which gap? (2026-12-24)
+
+**What's new for you**
+
+- Lesson 2 opens with a clearer rule: the coffee loses 2% a minute of the gap that's left. It also says what the two people pretend, which is why neither answer is exact.
+
+**What we're testing**
+
+- Is it clear now where the 40° and the 6° come from?
+
+**Known gaps**
+
+- The first page now hints at the answer to a later one, "What did the step forget?"
+
 ## 0.9.0 · Something to read after every lesson (2026-12-24)
 
 **What's new for you**
