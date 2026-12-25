@@ -21,7 +21,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 - `js/quizzes.js`: which quizzes there are, and what opens when. `js/quiz.js` plays and lists them.
 - `js/app.js`: home, playing a lesson, the course, notebook, activity, settings, sync and versions.
 - `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Flux's own.
-- `js/store.js`: progress. `js/learning.js`: saving it, with the notebook, in the `math/differential-equations` folder of `ivaturi/learning`; the same file in Bora, Agora, Flux and Circuits.
+- `js/store.js`: progress. It is saved, with the notebook, in the `math/differential-equations` folder of `ivaturi/learning` by `/learning.js`, which the learning apps share: it is in the launchpad's repository.
 
 A push to `main` runs the test and deploys.
 
