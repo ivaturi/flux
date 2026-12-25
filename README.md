@@ -2,7 +2,7 @@
 
 Learn differential equations by watching things change, with a pen and paper beside you. The first course is three months long: it starts with a cooling cup of coffee and ends with a pendulum you predict on paper and then time. *Flux* is Latin for flow.
 
-Live at https://ivaturi.github.io/flux/. Static site: plain JS, no build step, progress in localStorage and, if you connect a token, the private repository `ivaturi/learning`.
+Live at https://ivaturi.github.io/flux/. Static site: plain JS, no build step, progress in localStorage and, if you connect a token, your own private repository `learning`.
 
 - [Vision, principles and course](docs/vision.md)
 - [Learning log](docs/learning-log.md)
@@ -21,7 +21,7 @@ Run locally: `python3 -m http.server` and open it in a browser. The themes and t
 - `js/quizzes.js`: which quizzes there are, and what opens when. `js/quiz.js` plays and lists them.
 - `js/app.js`: home, playing a lesson, the course, notebook, activity, settings, sync and versions.
 - `js/theme.js`: the theme, the texture, the typeface and light or dark, the launchpad's or Flux's own.
-- `js/store.js`: progress. It is saved, with the notebook, in the `math/differential-equations` folder of `ivaturi/learning` by `/learning.js`, which the learning apps share: it is in the launchpad's repository.
+- `js/store.js`: progress. It is saved, with the notebook, in the `math/differential-equations` folder of the private repository `learning` by `/learning.js`, which the learning apps share: it is in the launchpad's repository.
 
 A push to `main` runs the test and deploys.
 
