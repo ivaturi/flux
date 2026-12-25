@@ -26,7 +26,7 @@ Puzzle, guess, try it, ask why, work it on paper, name it, use it elsewhere, exp
 10. Calm, never gamified: no points, no streaks, no overdue list. You can stop on any page.
 11. iPad first, with as much detail as the maths needs. On the phone the two sides stack and scroll.
 12. Our own words. Anything adapted from a book is credited and carries that book's licence.
-13. Static site; progress in this browser and a private gist.
+13. Static site; progress in this browser and the private repository `learning`.
 
 ## How it tests
 

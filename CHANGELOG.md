@@ -2,6 +2,24 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.13.0 · Saved in the learning repo (2026-12-25)
+
+**What's new for you**
+
+- Flux can save in your private learning repo instead of a gist. Open github sync in settings and tap connect. If Fika is connected on the same device, there's nothing to paste. Everything you've done comes along.
+- Your notebook is there to read too, in the differential equations folder: each lesson with its idea and the sentence worth keeping, newest first.
+- Until you connect a device, it goes on saving in the gist. The gist is never deleted.
+
+**What we're testing**
+
+- Is the notebook in the repo something you go back to?
+
+**Known gaps**
+
+- A device that still saves in the gist doesn't see what the others do in the repo, until you connect it too.
+- "Connect all" in the launchpad no longer covers Flux.
+- Checked against an imitation of GitHub only.
+
 ## 0.12.1 · Every number says what it counts (2026-12-25)
 
 **What's new for you**

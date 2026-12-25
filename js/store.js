@@ -1,4 +1,5 @@
-// Progress: this browser always, plus a private GitHub gist when a token is set (as in Agora, Bora, Fika and Fairbairn).
+// Progress: this browser always, plus the private repository ivaturi/learning when a token for it is set (learning.js), or, on a device
+// that hasn't been moved there yet, a private GitHub gist.
 // Stored shape: { finished: { "1": "YYYY-MM-DD" }, passed: { "lesson-1.1": "YYYY-MM-DD" }, days: { "YYYY-MM-DD": [1, "lesson-1.1"] },
 // place: { lesson, page, memory, at }, quiz: { id, left, again, at } }: the date each lesson was first finished and each quiz first answered all right
 // (quizzes.js explains the names), what you worked on each day, and where you left off in a lesson and in a quiz.
@@ -62,21 +63,25 @@ const Store = (() => {
     localStorage.setItem(SYNCED, new Date().toISOString());
   }
 
-  // One sync at a time, so two can't each create a gist.
-  let last = Promise.resolve(), soon;
-  const sync = () => last = last.catch(() => {}).then(() => token() ? pullMergePush() : undefined);
+  // Lessons are written for the screen. As plain text, what is raised or lowered keeps a sign for it.
+  const plain = html => html.replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<sub>(.*?)<\/sub>/g, "_$1").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  // ---- The learning repository ----
+  const repo = (typeof Learning !== "undefined" ? Learning : require("./learning.js"))({
+    app: "flux", name: "Flux", ns: NS, folder: "math/differential-equations/", key: KEY, places: [], gistFile: FILE,
+    load, save: p => write(KEY, p), merge, text, syncGist: pullMergePush,
+    notebook: p => Lessons.list.map((l, i) => ({ ...l, n: i + 1 })).filter(l => p.finished[l.n]).reverse().map(l =>
+      `## ${l.n}. ${plain(l.title)}\n\n*${p.finished[l.n]}*\n\n**${plain(l.idea[0])}**: ${plain(l.idea[1])}\n\n> ${plain(l.keep)}`)
+  }), sync = repo.sync;
 
-  // Turning a page or answering a question counts as working today. The gist hears of it once you've paused for a few seconds, or at once when something is done.
+  // Turning a page or answering a question counts as working today. GitHub hears of it once you've paused for a few seconds, or at once when something is done.
   function save(news, now) {
     write(KEY, merge(load(), news));
-    clearTimeout(soon);
-    if (now) sync().catch(() => {}); else soon = setTimeout(() => sync().catch(() => {}), 4000);
+    if (now) sync().catch(() => {}); else repo.later();
   }
 
   return {
-    merge, sync, today,
-    hasToken: () => !!token(),
-    lastSync: () => localStorage.getItem(SYNCED),
+    merge, today,
+    hasToken: () => !!repo.savesTo(),
     finished: () => load().finished,
     passed: () => load().passed,
     days: () => load().days,
@@ -87,13 +92,7 @@ const Store = (() => {
     quizPlace(id, size) { const p = load().quiz; return p.id === id && Array.isArray(p.left) && p.left.length && p.left.every(i => i < size) ? { left: p.left, again: p.again || [] } : null; },
     quizLeftAt: (id, { left, again }) => save({ days: { [today()]: [id] }, quiz: { id, left, again, at: Date.now() } }),
     pass: id => save({ passed: { [id]: today() }, days: { [today()]: [id] }, quiz: { at: Date.now() } }, true),
-    async connect(value) {
-      localStorage.setItem(TOKEN, value.trim());
-      localStorage.removeItem(GIST);
-      try { await sync(); }
-      catch (e) { localStorage.removeItem(TOKEN); throw e; }
-    },
-    disconnect() { [TOKEN, GIST, SYNCED].forEach(k => localStorage.removeItem(k)); }
+    ...repo
   };
 })();
 if (typeof module !== "undefined") module.exports = Store;
