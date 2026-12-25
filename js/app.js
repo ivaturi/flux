@@ -1,12 +1,14 @@
 // Home, a lesson page by page, the course, the notebook, activity, settings, sync and versions. The lessons are in month1.js, and quiz.js plays the quizzes.
 (() => {
   const app = document.getElementById("app");
-  const VERSION = "0.11.0";
+  const VERSION = "0.12.0";
   // GitHub's template link for a token named Flux: gists read and write only, never expires.
   const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Flux&description=Keeps+your+Flux+progress+in+a+private+gist&expires_in=none&gists=write";
   const $ = q => app.querySelector(q), all = q => [...app.querySelectorAll(q)];
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const close = to => `<a href="${to}">close</a>`;
+  // js/theme.js adds the app's name and the sun to every header.
+  const top = title => `<header class="top"></header><h1 class="heading">${title}</h1>`;
+  const BACK = `<header class="top"><a href="#settings">‹ settings</a></header>`;   // on the pages that settings opens
   const when = date => new Date(date + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const written = Lessons.list.length;
   const monthOf = n => Math.ceil(n / 8);
@@ -21,7 +23,7 @@
         ${next ? `<a class="start" href="#lesson-${next}"><small>month ${monthOf(next)} · ${Lessons.months[monthOf(next) - 1][0].toLowerCase()}</small><b>lesson ${next}</b><span>${started ? "carry on where you left off" : Lessons.list[next - 1].about}</span></a>`
           : `<a class="start" href="#notebook"><small>month ${monthOf(written)} · ${Lessons.months[monthOf(written) - 1][0].toLowerCase()}</small><b>done</b><span>Now a week with nothing planned. Your notebook has what you found, and month ${monthOf(written) + 1} is being written.</span></a>`}
         ${quiz ? `<a class="quiet" href="#quiz-${quiz.id}">quiz on ${quiz.set.name}: ${Quizzes.STEPS[quiz.step - 1]}</a>` : ""}<a class="quiet" href="#course">all 24 lessons</a></div>
-      <nav class="bottom quietly"><span><a href="#notebook">notebook</a><a href="#quizzes">quiz</a><a href="#activity">activity</a></span><a href="#settings">settings</a></nav>`;
+      <nav class="bottom quietly"><span><a href="#notebook">notebook</a><a href="#quizzes">quiz</a><a href="#activity">activity</a></span></nav>`;
   }
 
   // One page of a lesson. Your place is kept, so you can stop on any page.
@@ -29,7 +31,7 @@
     const { pages } = Lessons.list[n - 1], { memory } = Store.placeIn(n);
     page = Math.min(page, pages.length - 1);
     const s = pages[page], last = page === pages.length - 1;
-    app.innerHTML = `<header class="top"><a href="#home">flux</a><span>month ${monthOf(n)} · lesson ${(n - 1) % 8 + 1}</span></header>
+    app.innerHTML = `<header class="top"><span>month ${monthOf(n)} · lesson ${(n - 1) % 8 + 1}</span></header>
       <div class="ticks" role="img" aria-label="Page ${page + 1} of ${pages.length}">${pages.map((_, i) => `<i class="${i <= page ? "on" : ""}"></i>`).join("")}</div>
       ${!page && n > 1 ? `<p class="soft recap">Last time: ${Lessons.list[n - 2].keep}</p>` : ""}<div class="bench"><div>${s.left}</div><div>${s.right}</div></div>
       <nav class="bottom"><button class="back">back</button><button id="next">${last ? "done" : "next"}</button></nav>`;
@@ -54,7 +56,7 @@
       const text = `<span class="n">${(n - 1) % 8 + 1}</span><span>${title}<small>${idea}</small></span><span class="n">${f[n] ? when(f[n]) : n === next ? "next" : ""}</span>`;
       return `<li>${n <= written ? `<a href="#lesson-${n}">${text}</a>` : `<div>${text}</div>`}</li>`;
     };
-    app.innerHTML = `<header class="top"><span>lessons</span>${close("#home")}</header>
+    app.innerHTML = `${top("lessons")}
       <div class="columns">${Lessons.months.map(([name, about, end, list], m) => `<section class="level"><h2>month ${m + 1} · ${name.toLowerCase()}</h2>
         <p class="note">${about}</p><ol class="lessons">${list.map((l, i) => row(l, m * 8 + i + 1)).join("")}</ol><p class="note">At the end: ${end[0].toLowerCase()}${end.slice(1)}</p></section>`).join("")}</div>
       <p class="note">Eight lessons in three weeks, then a week with nothing planned: for the experiment, for catching up, or for rest. Month ${monthOf(written)} is ready; the others are being written.</p>`;
@@ -63,7 +65,7 @@
   // The ideas you've met, each with the sentence worth keeping. One line per lesson, folded, as in Agora and Bora. The newest starts open.
   function notebook() {
     const f = Store.finished(), met = Lessons.list.map((l, i) => ({ ...l, n: i + 1 })).filter(l => f[l.n]).reverse();
-    app.innerHTML = `<div class="page"><header class="top"><span>notebook</span>${close("#home")}</header>${met.length ? met.map((l, i) => `<details class="entry" ${i ? "" : "open"}><summary><span class="n">${l.n}</span><span>${l.idea[0]}</span></summary>
+    app.innerHTML = `<div class="page">${top("notebook")}${met.length ? met.map((l, i) => `<details class="entry" ${i ? "" : "open"}><summary><span class="n">${l.n}</span><span>${l.idea[0]}</span></summary>
         <p>${l.idea[1]}</p><p class="soft">${l.keep}</p>
         <p class="note"><a href="#lesson-${l.n}">lesson ${l.n}, ${l.title.toLowerCase()}</a> <span style="white-space: nowrap">· ${when(f[l.n])}</span></p>${readings(l)}</details>`).join("")
       : `<p class="lead">Nothing here yet. Each idea lands here, in plain words, when you finish its lesson.</p>`}</div>`;
@@ -79,7 +81,7 @@
     const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, i) => cells.slice(i * 7, i * 7 + 7));
     const turn = by => { const d = new Date(y, m - 1 + by, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
     const did = n => { const q = Quizzes.get(n); if (q) return `<div class="part"><h2>${Quiz.title(q)}</h2><p class="soft">quiz, ${Store.passed()[n] === picked ? "every question right" : "worked on"}</p></div>`; const l = Lessons.list[n - 1]; return l ? `<div class="part"><h2>${l.title}</h2><p class="soft">lesson ${n}, ${f[n] === picked ? "finished this day" : "worked on"}</p>${f[n] && f[n] <= picked ? `<p class="hot">${l.keep}</p>${readings(l)}` : ""}</div>` : ""; };
-    app.innerHTML = `<header class="top"><span>activity</span>${close("#home")}</header><div class="bench diary">
+    app.innerHTML = `${top("activity")}<div class="bench diary">
       <div><div class="turn"><button data-turn="-1" aria-label="Earlier month">←</button><h2>${new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</h2><button data-turn="1" aria-label="Later month">→</button></div>
         <table class="calendar"><thead><tr>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => `<th scope="col">${d}</th>`).join("")}</tr></thead>
         <tbody>${weeks.map(w => `<tr>${w.map(cell).join("")}</tr>`).join("")}</tbody></table></div>
@@ -103,17 +105,17 @@
   // The theme, the texture and the typeface have a page of their own, filled by /looks.js. The row is hidden where the themes can't be loaded.
   function customize() {
     if (!FluxTheme.available) return settings();
-    app.innerHTML = `<div class="settings"><header class="top"><span>customize</span>${close("#settings")}</header><div id="looks"></div></div>`;
+    app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">customize</h1><div id="looks"></div></div>`;
     Looks.show($("#looks"), FluxTheme);
   }
   function settings() {
-    app.innerHTML = `<div class="settings"><header class="top"><span>settings</span>${close("#home")}</header>
+    app.innerHTML = `<div class="settings">${top("settings")}
       ${FluxTheme.available ? `<div class="s-group">${row("#customize", "customize", Looks.name(FluxTheme))}</div>` : ""}
       <div class="s-group">${row("#sync", "github sync", Store.hasToken() ? "connected" : "not connected")}${row("/", "launchpad", "your other apps")}</div>
       <div class="s-group">${row("#versions", `flux ${VERSION}`, "release notes")}${row("#sources", "sources")}</div></div>`;
   }
   function sources() {
-    app.innerHTML = `<div class="settings"><header class="top"><span>sources</span>${close("#settings")}</header>
+    app.innerHTML = `<div class="settings">${BACK}<h1 class="heading">sources</h1>
       <p class="s-print">The course is in Flux's own words. From month 2 it follows the order of ${link("https://www.jirka.org/diffyqs", "Notes on Diffy Qs")} by Jiří Lebl. Month 1 rebuilds the calculus you need, in the spirit of ${link("https://gutenberg.org/ebooks/33283", "Calculus Made Easy")} by Silvanus P. Thompson, first published in 1910. Neither is connected with Flux.</p>
       <p class="s-print">The numbers in the experiments are made up to be easy to work with on paper. A real cup, or a real painkiller, has numbers of its own.</p>
       <p class="s-print">Every lesson ends with something to read: a chapter of Calculus Made Easy, as put online by ${link("https://calculusmadeeasy.org", "calculusmadeeasy.org")}, and pages by others. You'll find them again in activity and the notebook.</p>
@@ -123,7 +125,7 @@
 
   function syncScreen(message = "") {
     const on = Store.hasToken(), last = Store.lastSync();
-    app.innerHTML = `<form id="connect" class="page" action="#" method="post" autocomplete="on"><header class="top"><span>sync</span>${close("#settings")}</header>
+    app.innerHTML = `<form id="connect" class="page" action="#" method="post" autocomplete="on">${BACK}
         <h1 class="title">${on ? "Synced with your gist" : "Save in a private gist"}</h1>
         <div class="body">${on ? `<p>Your lessons, quizzes, activity and place are saved in a private gist on your GitHub account. Flux syncs when you open it, and shortly after you turn a page or answer a question.</p>
             <p>${last ? `Last synced ${new Date(last).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.` : "Not synced yet."}</p>`
@@ -154,7 +156,7 @@
   // This device has something the gist doesn't: one of them stays.
   function keepScreen(plan, connect, stay) {
     const row = (which, text, note) => `<li><button type="button" data-keep="${which}"><span>${text}<small>${note}</small></span><span class="right-note">→</span></button></li>`;
-    app.innerHTML = `<div class="page"><header class="top"><span>sync</span>${close("#settings")}</header><h1 class="title">There's progress on this device</h1>
+    app.innerHTML = `<div class="page">${BACK}<h1 class="title">There's progress on this device</h1>
         <div class="body"><p>Some of it isn't in your gist. Which do you want to keep?</p></div>
         <ul class="rows keep">${row("here", "keep what's here", "replaces what's saved in your gist")}${row("saved", "keep what's saved", "replaces what's on this device")}</ul>
         <p class="message" role="status"></p></div>`;
@@ -174,7 +176,7 @@
     });
   }
   function versions() {
-    const head = `<div class="page"><header class="top"><span>versions</span>${close("#settings")}</header>`;
+    const head = `<div class="page">${BACK}<h1 class="heading">versions</h1>`;
     app.innerHTML = head + "</div>";
     fetch(`CHANGELOG.md?v=${VERSION}`).then(r => r.ok ? r.text() : Promise.reject()).then(md =>
       head + `<div>${parseLog(md).map(v => `<section class="version"><h2><span class="v-number">${esc(v.number)}</span><span>${esc(v.name)}</span><span class="v-date">${v.date ? when(v.date) : ""}</span></h2>

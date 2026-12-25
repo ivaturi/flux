@@ -25,7 +25,7 @@ const Quiz = (() => {
       const own = steps(set), shut = !own.some(isOpen);
       return `<li class="${shut ? "" : "now"}"><span class="n">${set.kind === "lesson" ? set.lessons[0] : ""}</span><span>${set.kind === "lesson" ? Lessons.list[set.lessons[0] - 1].title : set.kind === "test" ? `test on ${set.name}` : set.name}</span>${shut ? `<span class="n">${waits(own[0])}</span>` : `<span class="steps">${own.map(mark).join("")}</span>`}</li>`;
     };
-    app.innerHTML = `<div class="page"><header class="top"><span>quiz</span><a href="#home">close</a></header>
+    app.innerHTML = `<div class="page"><header class="top"></header><h1 class="heading">quiz</h1>
       <p class="lead">1 is to look closely, 2 to try things out, 3 to explain. Answer every question right and the next one opens. One you miss comes back at the end.</p>
       <ul class="sets">${Quizzes.list.map(row).join("")}</ul>
       <p class="note">${all.filter(q => passed[q.id]).length} of ${all.length} done. They never hold up the next lesson.</p></div>`;
@@ -60,7 +60,7 @@ const Quiz = (() => {
 
   function open(app, quiz) {
     const { id, set, step, questions } = quiz, $ = q => app.querySelector(q), all = q => [...app.querySelectorAll(q)];
-    const top = `<header class="top"><a href="#quizzes">quizzes</a><span>${set.name} · ${STEPS[step - 1]}<span id="again"></span></span></header>`;
+    const top = `<header class="top"><a href="#quizzes">‹ quiz</a><span>${set.name} · ${STEPS[step - 1]}<span id="again"></span></span></header>`;
     let place = Store.quizPlace(id, questions.length) || Quizzes.start(questions);
 
     function show() {
