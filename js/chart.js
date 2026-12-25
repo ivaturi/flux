@@ -44,7 +44,7 @@ const Chart = (() => {
   const coffee = ({ minutes, low = 0, room = 20, under, lines = [], tags = [], ...rest }) => ({
     x: [0, minutes], y: [low, 100], room,
     xt: minutes > 60 ? [[0], [60, "1 hour"], [120, "2 hours"]] : [[0], [30, "30 min"], [60, "1 hour"]],
-    yt: [0, 20, 40, 60, 80, 100].filter(d => d !== room).map(d => [d]),
+    yt: [0, 20, 40, 60, 80, 100].filter(d => d !== room).map(d => [d, d + "°"]),
     lines: [{ pts: [[0, room], [minutes, room]], look: "dash" }, ...lines], notes: [[0, room, `the room, ${room}°`, under]],
     tags: tags.map(([m, d]) => [m, d, Math.round(d) + "°"]), ...rest
   });

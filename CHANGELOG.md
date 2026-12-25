@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.12.1 · Every number says what it counts (2026-12-25)
+
+**What's new for you**
+
+- Lengths, speeds, temperatures and money have their units everywhere in the eight lessons and their quizzes: in the text, the hints, the answers, the tables and the coffee charts. The circle in lesson 2 is now 1 metre across.
+- Where a number really has no unit, such as a share or the height of the curve made of e, Flux says so and why.
+- Where a rule is written in symbols, it says first what the signs count, such as T in degrees and time in minutes.
+
+**What we're testing**
+
+- Is every number clear by itself now, or do the units get in the way anywhere?
+
+**Known gaps**
+
+- A sum in the middle of a sentence, such as 3 × 2, sometimes has the unit only at its end.
+
 ## 0.12.0 · The name on every screen (2026-12-25)
 
 **What's new for you**

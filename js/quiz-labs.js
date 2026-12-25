@@ -8,8 +8,8 @@ const QuizLabs = (() => {
   const lab = o => ({ result: s => o.unit(o.value(s)), ...o });
 
   // Lesson 1: a tenth of the gap every five minutes, from different starts. The gap that's left after half an hour.
-  const starts = lab({ ask: "The coffee starts at", stops: [30, 40, 60, 100], show: v => `${v}°, gap ${v - 20}`, head: ["start", "gap after half an hour"],
-    value: s => S.after(6, { start: s, room: 20, share: .1 }) - 20, unit: v => v.toFixed(1),
+  const starts = lab({ ask: "The coffee starts at", stops: [30, 40, 60, 100], show: v => `${v}°, gap ${v - 20}°`, head: ["start", "gap after half an hour"],
+    value: s => S.after(6, { start: s, room: 20, share: .1 }) - 20, unit: v => v.toFixed(1) + "°",
     draw: s => { const pts = range(0, 6, 1).map(i => [i * 5, S.after(i, { start: s, room: 20, share: .1 })]); return C.coffee({ label: `Coffee from ${s} degrees over half an hour`, minutes: 60, under: true, lines: [{ pts }], dots: pts, tags: [pts.at(-1)] }); } });
 
   // Lesson 2: iced tea, warming in steps of different lengths
@@ -40,12 +40,12 @@ const QuizLabs = (() => {
     draw: c => ({ label: `Distance from the door, starting at ${c} metres, with a ruler at 3 seconds`, name: "metres from the door", x: [0, 4], y: [0, 32], xt: [[0], [1, "1 s"], [2, "2 s"], [3, "3 s"]], yt: [[0], [10], [20], [30]], lines: [{ f: t => t * t + c }, { pts: [[2, 3 + c], [4, 15 + c]], look: "thin" }], dots: [[3, 9 + c]] }) });
 
   // Lesson 7: one krona that loses 100% a year, taken in ever smaller parts
-  const losing = lab({ ask: "The loss is taken", stops: [1, 2, 4, 12, 365], show: times, head: ["taken", "left after a year"],
+  const losing = lab({ ask: "The loss is taken", stops: [1, 2, 4, 12, 365], show: times, head: ["taken", "kronor left after a year"],
     value: n => (1 - 1 / n) ** n, unit: v => v.toFixed(3),
     draw: n => { const pts = range(0, n, 1).map(k => [k / n, (1 - 1 / n) ** k]); return { label: `One krona, with the loss taken ${times(n)}`, name: "kronor", x: [0, 1], y: [0, 1.1], xt: [[0], [.5, "half a year"], [1, "1 year"]], yt: [[0], [.5], [1]], lines: [{ pts }], dots: n <= 12 ? pts : [], tags: [[1, pts.at(-1)[1], pts.at(-1)[1].toFixed(2)]] }; } });
 
   // Lesson 8: how long until half of the gap is gone, for cups that leak more or less
-  const halving = lab({ ask: "The share k, a minute", stops: [.01, .02, .04, .08], show: k => String(k), head: ["k", "half the gap is gone after"],
+  const halving = lab({ ask: "The share k is", stops: [.01, .02, .04, .08], show: k => `${k} a minute`, head: ["k", "half the gap is gone after"],
     value: k => Math.LN2 / k, unit: v => `${Math.round(v)} min`,
     draw: k => C.coffee({ label: `A cup with k = ${k}, marked where half the gap is gone`, minutes: 120, under: true, lines: [{ f: t => 20 + 70 * Math.exp(-k * t) }], dots: [[Math.LN2 / k, 55]], tags: [[Math.LN2 / k, 55]] }) });
 

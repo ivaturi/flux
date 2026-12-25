@@ -2,6 +2,12 @@
 
 Tried, learned, next. Newest first.
 
+## 2026-12-25 · Numbers without units
+
+- **Tried:** a circle “1 across”, with a way round it of 3, then 3.106.
+- **Learned:** Abhi stopped at the bare numbers. The same gap was in the hints, tables and answers of all eight lessons.
+- **Next:** 0.12.1. Units everywhere, and a test that stops an answer or an experiment from being a bare number.
+
 ## 2026-12-24 · Right sums, wrong sentences
 
 - **Tried:** checking the numbers of every lesson and question with a test.

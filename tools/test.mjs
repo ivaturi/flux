@@ -101,6 +101,12 @@ quiz = Quizzes.answer(Quizzes.answer(quiz, true), false);
 assert.deepEqual(quiz, { left: [1], again: [1] });
 assert.deepEqual(Quizzes.answer(quiz, true), { left: [], again: [] });
 
+// A measurement says its unit (Abhi, 2026-12-25). An answer to tap, or a row in an experiment, is a bare number only if the page says it's a plain one.
+const bare = t => /^[^a-z°%]*$/i.test(t.replace(/\b(about|exactly|and|both times|to)\b/g, "")) && /\d/.test(t);
+for (const set of Quizzes.list) for (const q of set.steps.flat()) if (q.others) for (const t of [q.right, ...q.others.map(o => o[0])])
+  assert.ok(!bare(t) || q.drawn || /plain number/.test(q.given), `${set.key}: "${t}" needs a unit, or a word on why it has none`);
+for (const [name, l] of Object.entries(Labs)) for (const s of l.stops) assert.ok(!bare(l.result(s)) || /kronor/.test(l.head[1]), `${name}: "${l.result(s)}" needs a unit`);
+
 // What the experiments show
 const shows = (name, digits, expected) => rounds(Labs[name].stops.map(Labs[name].value), digits, expected);
 shows("starts", 1, ["5.3", "10.6", "21.3", "42.5"]);
